@@ -189,12 +189,13 @@ npm install three @react-three/fiber @react-three/drei framer-motion react-icons
 - 3–4 highlight bullets: Widget (WidgetKit) and Live Activities, Camera Service features for Ring / Arlo / Google Nest / Aqara / Aeotec / Matter cameras, Camera module refactor and crash fixes with TDD, feature design with Samsung's Suwon HQ
 - Tech tags and a **View on App Store** button (it's closed source, so there's no GitHub link)
 
-**Other projects:** KeepFresh, QuickDeal, Smart Cafeteria, BongoJourney and Smart Printing, in a grid below the featured card. Each card has a screenshot, title, date, one-line description, tech tags and a GitHub link (or an App Store link for a project with an `appStore` field instead of `github`). Filter tabs: **All / iOS / Flutter / Web**. The featured card always stays visible above the tabs.
+**Other projects:** KeepFresh, Clima, QuickDeal, Smart Cafeteria, BongoJourney and Smart Printing, in a grid below the featured card. Each card has a screenshot, title, date, one-line description, tech tags and a GitHub link (or an App Store link for a project with an `appStore` field instead of `github`). Filter tabs: **All / iOS / Flutter / Web**. The featured card always stays visible above the tabs.
 
 | Project | Category | Date | Tech | Description |
 |---|---|---|---|---|
 | **SmartThings — Samsung IoT App** | iOS | Aug 2025 – Present | Swift, UIKit, SwiftUI, WidgetKit, ActivityKit, Combine, Swift Concurrency | Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh. |
 | **KeepFresh — iOS Expiry Tracker** | iOS | Jul 2026 – Present | Swift, UIKit, SwiftData, Firebase Auth | Tracks product expiry dates with a colour-coded inventory (expired / expiring soon / good), category search and filters, and local push reminders. Programmatic UIKit, MVVM-C, protocol-based services. |
+| **Clima — iOS Weather App** | iOS | Jul 2026 | Swift, UIKit, Core Location, URLSession, Codable | Live weather for your current location or any searched city, from the OpenWeatherMap API. Delegate-based networking and JSON decoding, SF Symbols icons, light and dark mode. |
 | **QuickDeal — Marketplace Platform** | Flutter | Jan 2025 – Jul 2025 | Flutter, Dart, Firebase, Supabase, Riverpod | Clients request quotes and vendors bid. Role-based access, real-time updates, digital agreements and payment workflows. |
 | **Smart Cafeteria App** | Flutter | Mar 2024 – Oct 2024 | Flutter, Firebase | Android food-ordering app for the campus cafeteria that cuts queues at peak hours. |
 | **BongoJourney — AI Tour Planner** | Web | Aug 2023 – Dec 2023 | React, Node.js, Express, MongoDB, Flask | Full-stack planner that generates personalised AI-assisted travel plans. |
