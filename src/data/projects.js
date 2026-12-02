@@ -3,28 +3,42 @@
 // Adding a screenshot later: drop the file into public/images/projects/ and set
 //   image: '/images/projects/<file>'
 // on the project. Until then the card shows a placeholder. No component changes needed.
-import { projects as repoLinks } from './links'
+//
+// Links: open-source projects set `github`. Closed-source apps set `appStore` instead,
+// and their card shows an App Store button.
+import { projects as repoLinks, work } from './links'
 
 // Filter tabs, in order. 'All' shows every non-featured project.
 export const projectFilters = ['All', 'iOS', 'Flutter', 'Web']
 
 export const projects = [
   {
-    id: 'keepfresh',
+    id: 'smartthings',
     featured: true,
+    title: 'SmartThings — Samsung IoT App',
+    category: 'iOS',
+    date: 'Aug 2025 – Present',
+    tech: ['Swift', 'UIKit', 'SwiftUI', 'WidgetKit', 'ActivityKit', 'Combine', 'Swift Concurrency'],
+    description:
+      "Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh.",
+    // Featured card only: 3–4 highlight bullets.
+    highlights: [
+      'Built a Home Screen Widget (WidgetKit) and Live Activities for a core module',
+      'Camera Service features for Ring, Arlo, Google Nest, Aqara, Aeotec and Matter cameras',
+      'Refactored the Camera module for faster loading and fixed critical crashes with TDD',
+      "Feature design with Samsung's Suwon HQ in a 50+ member engineering organization",
+    ],
+    appStore: work.smartThingsAppStore,
+    image: null,
+  },
+  {
+    id: 'keepfresh',
     title: 'KeepFresh — iOS Expiry Tracker',
     category: 'iOS',
     date: 'Jul 2026 – Present',
     tech: ['Swift', 'UIKit', 'SwiftData', 'Firebase Auth'],
     description:
       'Tracks product expiry dates with a colour-coded inventory (expired / expiring soon / good), category search and filters, and local push reminders. Programmatic UIKit, MVVM-C, protocol-based services.',
-    // Featured card only: 3–4 highlight bullets.
-    highlights: [
-      'Colour-coded inventory: expired, expiring soon and good',
-      'Category search and filters',
-      'Scheduled local reminders before items expire',
-      'MVVM-C with protocol-based services, built in programmatic UIKit',
-    ],
     github: repoLinks.keepFresh,
     image: null,
   },
