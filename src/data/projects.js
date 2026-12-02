@@ -29,7 +29,7 @@ export const projects = [
       "Feature design with Samsung's Suwon HQ in a 50+ member engineering organization",
     ],
     appStore: work.smartThingsAppStore,
-    image: null,
+    image: '/images/projects/smartthings.webp',
   },
   {
     id: 'keepfresh',
@@ -40,7 +40,7 @@ export const projects = [
     description:
       'Tracks product expiry dates with a colour-coded inventory (expired / expiring soon / good), category search and filters, and local push reminders. Programmatic UIKit, MVVM-C, protocol-based services.',
     github: repoLinks.keepFresh,
-    image: null,
+    image: '/images/projects/keepfresh.webp',
   },
   {
     id: 'quickdeal',
