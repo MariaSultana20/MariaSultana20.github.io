@@ -92,6 +92,6 @@ export const projects = [
     tech: ['React', 'Node.js', 'Express', 'Oracle SQL'],
     description: 'Find nearby print shops, place orders, track status, pay and leave reviews.',
     github: repoLinks.smartPrinting,
-    image: null,
+    image: '/images/projects/smart-printing.webp',
   },
 ]
