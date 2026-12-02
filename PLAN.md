@@ -183,16 +183,17 @@ npm install three @react-three/fiber @react-three/drei framer-motion react-icons
 
 ### 3.6 Projects
 
-**⭐ Featured project: KeepFresh.** A large card at the top of the section:
+**⭐ Featured project: SmartThings.** A large card at the top of the section:
 - A wide layout with a screenshot or placeholder on one side and details on the other
 - A "Featured · iOS" badge
-- 3–4 highlight bullets: colour-coded inventory, category search and filters, scheduled local reminders, MVVM-C with protocol-based services
-- Tech tags and a GitHub button
+- 3–4 highlight bullets: Widget (WidgetKit) and Live Activities, Camera Service features for Ring / Arlo / Google Nest / Aqara / Aeotec / Matter cameras, Camera module refactor and crash fixes with TDD, feature design with Samsung's Suwon HQ
+- Tech tags and a **View on App Store** button (it's closed source, so there's no GitHub link)
 
-**Other projects:** QuickDeal, Smart Cafeteria, BongoJourney and Smart Printing, in a grid below the featured card. Each card has a screenshot, title, date, one-line description, tech tags and a GitHub link. Filter tabs: **All / iOS / Flutter / Web**. The featured card always stays visible above the tabs.
+**Other projects:** KeepFresh, QuickDeal, Smart Cafeteria, BongoJourney and Smart Printing, in a grid below the featured card. Each card has a screenshot, title, date, one-line description, tech tags and a GitHub link (or an App Store link for a project with an `appStore` field instead of `github`). Filter tabs: **All / iOS / Flutter / Web**. The featured card always stays visible above the tabs.
 
 | Project | Category | Date | Tech | Description |
 |---|---|---|---|---|
+| **SmartThings — Samsung IoT App** | iOS | Aug 2025 – Present | Swift, UIKit, SwiftUI, WidgetKit, ActivityKit, Combine, Swift Concurrency | Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh. |
 | **KeepFresh — iOS Expiry Tracker** | iOS | Jul 2026 – Present | Swift, UIKit, SwiftData, Firebase Auth | Tracks product expiry dates with a colour-coded inventory (expired / expiring soon / good), category search and filters, and local push reminders. Programmatic UIKit, MVVM-C, protocol-based services. |
 | **QuickDeal — Marketplace Platform** | Flutter | Jan 2025 – Jul 2025 | Flutter, Dart, Firebase, Supabase, Riverpod | Clients request quotes and vendors bid. Role-based access, real-time updates, digital agreements and payment workflows. |
 | **Smart Cafeteria App** | Flutter | Mar 2024 – Oct 2024 | Flutter, Firebase | Android food-ordering app for the campus cafeteria that cuts queues at peak hours. |
