@@ -72,7 +72,7 @@ export const projects = [
     tech: ['Flutter', 'Firebase'],
     description: 'Android food-ordering app for the campus cafeteria that cuts queues at peak hours.',
     github: repoLinks.smartCafeteria,
-    image: null,
+    image: '/images/projects/smart-cafeteria.webp',
   },
   {
     id: 'bongojourney',
