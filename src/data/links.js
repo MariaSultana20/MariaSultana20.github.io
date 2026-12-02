@@ -27,6 +27,7 @@ export const work = {
 
 export const projects = {
   keepFresh: 'https://github.com/MariaSultana20/KeepFresh',
+  clima: 'https://github.com/MariaSultana20/Clima',
   quickDeal: 'https://github.com/Learnathon-By-Geeky-Solutions/flutterfly',
   smartCafeteria: 'https://github.com/MdSadiqulAlam/smart_cafeteria',
   bongoJourney: 'https://github.com/jawads12/BongoJourney.AI',

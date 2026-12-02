@@ -43,6 +43,17 @@ export const projects = [
     image: '/images/projects/keepfresh.webp',
   },
   {
+    id: 'clima',
+    title: 'Clima — iOS Weather App',
+    category: 'iOS',
+    date: 'Jul 2026',
+    tech: ['Swift', 'UIKit', 'Core Location', 'URLSession', 'Codable'],
+    description:
+      'Live weather for your current location or any searched city, from the OpenWeatherMap API. Delegate-based networking and JSON decoding, SF Symbols icons, light and dark mode.',
+    github: repoLinks.clima,
+    image: '/images/projects/clima.webp',
+  },
+  {
     id: 'quickdeal',
     title: 'QuickDeal — Marketplace Platform',
     category: 'Flutter',
