@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
-import { FaGithub } from 'react-icons/fa'
 import ProjectImage from './ProjectImage'
+import { projectLink } from './projectLink'
 import { reveal } from '../../lib/motion'
 
-/** The wide KeepFresh card that always sits above the filter tabs. */
+/** The wide card for the `featured: true` project. It always sits above the filter tabs. */
 export default function FeaturedProject({ project }) {
+  const { href, label, Icon } = projectLink(project)
+
   return (
     <motion.article className="featured-project" {...reveal}>
       <ProjectImage project={project} />
@@ -30,8 +32,8 @@ export default function FeaturedProject({ project }) {
           ))}
         </ul>
 
-        <a className="button button--primary featured-project__button" href={project.github} target="_blank" rel="noopener noreferrer">
-          <FaGithub aria-hidden="true" /> View on GitHub
+        <a className="button button--primary featured-project__button" href={href} target="_blank" rel="noopener noreferrer">
+          <Icon aria-hidden="true" /> View on {label}
         </a>
       </div>
     </motion.article>

@@ -1,8 +1,10 @@
-import { FaGithub } from 'react-icons/fa'
 import ProjectImage from './ProjectImage'
+import { projectLink } from './projectLink'
 
 /** One card in the projects grid. */
 export default function ProjectCard({ project }) {
+  const { href, label, Icon } = projectLink(project)
+
   return (
     <article className="project-card">
       <ProjectImage project={project} />
@@ -22,15 +24,15 @@ export default function ProjectCard({ project }) {
           ))}
         </ul>
 
-        {/* aria-label names the project, so screen readers don't hear five identical "GitHub" links. */}
+        {/* aria-label names the project, so screen readers don't hear several identical "GitHub" links. */}
         <a
           className="project-card__link"
-          href={project.github}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${project.title} on GitHub`}
+          aria-label={`${project.title} on ${label}`}
         >
-          <FaGithub aria-hidden="true" /> GitHub
+          <Icon aria-hidden="true" /> {label}
         </a>
       </div>
     </article>
