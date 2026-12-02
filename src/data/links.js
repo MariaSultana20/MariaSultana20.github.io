@@ -31,7 +31,7 @@ export const projects = {
   quickDeal: 'https://github.com/Learnathon-By-Geeky-Solutions/flutterfly',
   smartCafeteria: 'https://github.com/MdSadiqulAlam/smart_cafeteria',
   bongoJourney: 'https://github.com/jawads12/BongoJourney.AI',
-  smartPrinting: 'https://github.com/Naiem890/Smart-Printing-Shop',
+  smartPrinting: 'https://github.com/MariaSultana20/Smart-Printing-Shop',
 }
 
 export const contests = {

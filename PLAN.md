@@ -33,7 +33,7 @@ The phone number (`tel:+8801757672780`) is in the CV but is **not** shown on the
 | QuickDeal | https://github.com/Learnathon-By-Geeky-Solutions/flutterfly |
 | Smart Cafeteria App | https://github.com/MdSadiqulAlam/smart_cafeteria |
 | BongoJourney | https://github.com/jawads12/BongoJourney.AI |
-| Smart Printing System | https://github.com/Naiem890/Smart-Printing-Shop |
+| Smart Printing System | https://github.com/MariaSultana20/Smart-Printing-Shop |
 
 **Contest standings & awards**
 | Item | URL |
