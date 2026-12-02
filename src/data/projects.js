@@ -82,7 +82,7 @@ export const projects = [
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Flask'],
     description: 'Full-stack planner that generates personalised AI-assisted travel plans.',
     github: repoLinks.bongoJourney,
-    image: null,
+    image: '/images/projects/bongojourney.webp',
   },
   {
     id: 'smart-printing',
