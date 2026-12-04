@@ -213,11 +213,16 @@ Project data lives in `src/data/projects.js`.
   - **Codeforces:** max rank **Specialist** (in Codeforces' cyan, `#03a89e`), max rating 1441. Link: `@Maria_Sultana`
   - **CodeChef:** 3★, max rating 1663. Link: `@maria_sultana`
   - **1,600+ problems** solved across Codeforces, CodeChef, LeetCode and other judges
-- **Contest results** (each with a "Standings" link):
-  - 6th / 104 teams, National Girls' Programming Contest 2022 (Feb 2023), Team MIST Object Grind
-  - 7th / 140+, Luna Shamsuddoha All Girls' Programming Contest 2023 (May 2023)
+- **Contest results**, newest first (a "Standings" link where one exists):
   - 33rd / 309 teams, ICPC Asia Dhaka Regional 2024 (Dec 2024), Team MIST FrostByte 2.0
   - 56th / 114 teams, BUET Inter-University Programming Contest 2024 (Nov 2024), Team MIST FrostByte 2.0
+  - Advanced to Round 2, SRBD Code Contest 2024 (Sep 2024)
+  - Advanced to Round 2, Meta Hacker Cup 2024 (Sep 2024)
+  - 9th, Dhaka Residential Model College Programming Contest (May 2024), Team MISTerious. No link.
+  - 57th, IUT Inter-University Programming Contest (Apr 2024), Team MIST decoders. No link yet.
+  - 7th / 140+, Luna Shamsuddoha All Girls' Programming Contest 2023 (May 2023)
+  - 6th / 104 teams, National Girls' Programming Contest 2022 (Feb 2023), Team MIST Object Grind
+  - 52nd, Inter-University Junior Programming Contest 2022 (Aug 2022), Team MIST UpsideDown
 
 ### 3.8 Achievements & Education
 - **Achievements:**
