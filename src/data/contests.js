@@ -58,7 +58,7 @@ export const contestResults = [
   {
     id: 'drmc-2024',
     place: '9th',
-    contest: '7th DRMC International Tech Carnival 2024 Programming Contest',
+    contest: '7th DRMC International Tech Carnival 2024 Regional Programming Contest',
     date: 'May 2024',
     team: 'Team MISTerious',
   },
