@@ -40,6 +40,11 @@ export const contests = {
     'https://toph.co/c/luna-shamsuddoha-girls-in-ict-day-celebration-2023/standings',
   icpcDhaka2024: 'https://icpc.global/regionals/finder/Dhaka-2025/standings',
   buetIupc2024: 'https://toph.co/c/inter-university-buet-cse-fest-2024/standings',
+  srbdCodeContest2024:
+    'https://www.hackerrank.com/contests/srbd-code-contest-2024-round-1/leaderboard',
+  metaHackerCup2024:
+    'https://www.facebook.com/codingcompetitions/hacker-cup/2024/round-1/scoreboard',
+  iujpc2022: 'https://toph.co/c/sec-inter-university-junior-2022/standings',
   mistDeansAward2022:
     'https://drive.google.com/file/d/19-vv-w6y964bHpt4c3D1TkFoqPIJGpVF/view?usp=drive_link',
 }

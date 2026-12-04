@@ -22,22 +22,9 @@ export const problemsSolved = {
   judges: 'Codeforces, CodeChef, LeetCode and other judges',
 }
 
+// Newest first. `team` and `standings` are optional: leave one out and the
+// card simply skips that line or link (like an optional property in Swift).
 export const contestResults = [
-  {
-    id: 'ngpc-2022',
-    place: '6th / 104 teams',
-    contest: "National Girls' Programming Contest 2022",
-    date: 'Feb 2023',
-    team: 'Team MIST Object Grind',
-    standings: standings.ngpc2022,
-  },
-  {
-    id: 'luna-2023',
-    place: '7th / 140+',
-    contest: "Luna Shamsuddoha All Girls' Programming Contest 2023",
-    date: 'May 2023',
-    standings: standings.lunaShamsuddoha2023,
-  },
   {
     id: 'icpc-dhaka-2024',
     place: '33rd / 309 teams',
@@ -53,5 +40,56 @@ export const contestResults = [
     date: 'Nov 2024',
     team: 'Team MIST FrostByte 2.0',
     standings: standings.buetIupc2024,
+  },
+  {
+    id: 'srbd-code-contest-2024',
+    place: 'Advanced to Round 2',
+    contest: 'SRBD Code Contest 2024',
+    date: 'Sep 2024',
+    standings: standings.srbdCodeContest2024,
+  },
+  {
+    id: 'meta-hacker-cup-2024',
+    place: 'Advanced to Round 2',
+    contest: 'Meta Hacker Cup 2024',
+    date: 'Sep 2024',
+    standings: standings.metaHackerCup2024,
+  },
+  {
+    id: 'drmc-2024',
+    place: '9th',
+    contest: 'Dhaka Residential Model College Programming Contest',
+    date: 'May 2024',
+    team: 'Team MISTerious',
+  },
+  {
+    id: 'iut-iupc-2024',
+    place: '57th',
+    contest: 'IUT Inter-University Programming Contest',
+    date: 'Apr 2024',
+    team: 'Team MIST decoders',
+  },
+  {
+    id: 'luna-2023',
+    place: '7th / 140+',
+    contest: "Luna Shamsuddoha All Girls' Programming Contest 2023",
+    date: 'May 2023',
+    standings: standings.lunaShamsuddoha2023,
+  },
+  {
+    id: 'ngpc-2022',
+    place: '6th / 104 teams',
+    contest: "National Girls' Programming Contest 2022",
+    date: 'Feb 2023',
+    team: 'Team MIST Object Grind',
+    standings: standings.ngpc2022,
+  },
+  {
+    id: 'iujpc-2022',
+    place: '52nd',
+    contest: 'Inter-University Junior Programming Contest 2022',
+    date: 'Aug 2022',
+    team: 'Team MIST UpsideDown',
+    standings: standings.iujpc2022,
   },
 ]
