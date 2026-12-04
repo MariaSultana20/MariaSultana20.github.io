@@ -218,7 +218,7 @@ Project data lives in `src/data/projects.js`.
   - 56th / 114 teams, BUET Inter-University Programming Contest 2024 (Nov 2024), Team MIST FrostByte 2.0
   - Advanced to Round 2, SRBD Code Contest 2024 (Sep 2024)
   - Advanced to Round 2, Meta Hacker Cup 2024 (Sep 2024)
-  - 9th, Dhaka Residential Model College Programming Contest (May 2024), Team MISTerious. No link.
+  - 9th, 7th DRMC International Tech Carnival 2024 Programming Contest (May 2024), Team MISTerious. No link.
   - 57th / 113 teams, IUT 11th National ICT Fest Programming Contest 2024 (Apr 2024), Team MIST decoders
   - 7th / 140+, Luna Shamsuddoha All Girls' Programming Contest 2023 (May 2023)
   - 6th / 104 teams, National Girls' Programming Contest 2022 (Feb 2023), Team MIST Object Grind
