@@ -62,7 +62,7 @@ export const projects = [
     description:
       'Clients request quotes and vendors bid. Role-based access, real-time updates, digital agreements and payment workflows.',
     github: repoLinks.quickDeal,
-    image: null,
+    image: '/images/projects/quickdeal.webp',
   },
   {
     id: 'smart-cafeteria',
