@@ -219,10 +219,10 @@ Project data lives in `src/data/projects.js`.
   - Advanced to Round 2, SRBD Code Contest 2024 (Sep 2024)
   - Advanced to Round 2, Meta Hacker Cup 2024 (Sep 2024)
   - 9th, Dhaka Residential Model College Programming Contest (May 2024), Team MISTerious. No link.
-  - 57th, IUT Inter-University Programming Contest (Apr 2024), Team MIST decoders. No link yet.
+  - 57th / 113 teams, IUT 11th National ICT Fest Programming Contest 2024 (Apr 2024), Team MIST decoders
   - 7th / 140+, Luna Shamsuddoha All Girls' Programming Contest 2023 (May 2023)
   - 6th / 104 teams, National Girls' Programming Contest 2022 (Feb 2023), Team MIST Object Grind
-  - 52nd, Inter-University Junior Programming Contest 2022 (Aug 2022), Team MIST UpsideDown
+  - 52nd / 82 teams, Inter-University Junior Programming Contest 2022 (Aug 2022), Team MIST UpsideDown
 
 ### 3.8 Achievements & Education
 - **Achievements:**

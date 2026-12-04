@@ -44,6 +44,7 @@ export const contests = {
     'https://www.hackerrank.com/contests/srbd-code-contest-2024-round-1/leaderboard',
   metaHackerCup2024:
     'https://www.facebook.com/codingcompetitions/hacker-cup/2024/round-1/scoreboard',
+  iutIupc2024: 'https://toph.co/c/iut-11th-national-ict-fest-2024/standings',
   iujpc2022: 'https://toph.co/c/sec-inter-university-junior-2022/standings',
   mistDeansAward2022:
     'https://drive.google.com/file/d/19-vv-w6y964bHpt4c3D1TkFoqPIJGpVF/view?usp=drive_link',
