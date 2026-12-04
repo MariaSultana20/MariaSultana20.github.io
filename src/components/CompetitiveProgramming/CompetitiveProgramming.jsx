@@ -81,15 +81,18 @@ export default function CompetitiveProgramming() {
                 {result.team && <> · {result.team}</>}
               </p>
             </div>
-            <a
-              className="cp-result__link"
-              href={result.standings}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Standings for ${result.contest}`}
-            >
-              Standings <HiExternalLink aria-hidden="true" />
-            </a>
+            {/* `&&` renders the link only when there is one, like `if let` in SwiftUI. */}
+            {result.standings && (
+              <a
+                className="cp-result__link"
+                href={result.standings}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Standings for ${result.contest}`}
+              >
+                Standings <HiExternalLink aria-hidden="true" />
+              </a>
+            )}
           </motion.li>
         ))}
       </ol>
