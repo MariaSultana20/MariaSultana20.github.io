@@ -51,6 +51,12 @@ export const projectExtras = {
   smartPrintingClient: 'https://github.com/MariaSultana20/Smart-Printing-Shop/tree/smart-printer-client',
 }
 
+// Published papers (CV page).
+export const publications = {
+  smartAquarium: 'https://ieeexplore.ieee.org/document/11171621',
+  thyroidNodules: 'https://ieeexplore.ieee.org/document/11024738',
+}
+
 // Course certificates (CV page).
 export const certificates = {
   iosBootcamp: 'https://ude.my/UC-bb2b1c90-5907-4c0a-963d-cc8c6c62e8d7',

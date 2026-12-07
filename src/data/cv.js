@@ -8,7 +8,7 @@
 //   { i: parts }                     → italic (LaTeX \textit)
 //   { link: url, text: 'label' }     → blue italic link (the template's \resumeLink)
 // A plain string works anywhere a parts array does.
-import { certificates, contact, contests, profiles, projects, site, work } from './links'
+import { certificates, contact, contests, profiles, projects, publications, site, work } from './links'
 
 const link = (url, text) => ({ link: url, text })
 
@@ -121,6 +121,32 @@ export const cvProjects = [
     dates: range('Mar 2023', 'July 2023'),
     bullets: [
       'Created a full-stack app for finding nearby print shops, placing orders, tracking status, paying, and submitting reviews.',
+    ],
+  },
+]
+
+// Papers: the title, then a second line with the authors (Maria in bold), venue and link.
+export const cvPublications = [
+  {
+    content: { b: 'IoT Integrated Smart Aquarium Management System with Real-Time Water Quality Monitoring' },
+    sub: [
+      'F. M. Trisha, ',
+      { b: 'M. Sultana' },
+      ', A. Abdullah, M. S. Alam, and M. Akhtaruzzaman. ',
+      { i: '2025 International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN)' },
+      ', Rangpur, Bangladesh, July 2025. ',
+      link(publications.smartAquarium, '[IEEE Xplore]'),
+    ],
+  },
+  {
+    content: { b: 'Automated Framework for Segmenting and Identifying Thyroid Nodules in Ultrasound Images' },
+    sub: [
+      'M. E. H. Marzun, ',
+      { b: 'M. Sultana' },
+      ', B. R. Binti, and T. M. S. Sazzad. ',
+      { i: '2024 13th International Conference on Electrical and Computer Engineering (ICECE)' },
+      ', Dhaka, Bangladesh, Dec 2024. ',
+      link(publications.thyroidNodules, '[IEEE Xplore]'),
     ],
   },
 ]

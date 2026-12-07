@@ -8,6 +8,7 @@ import {
   certifications,
   cvAchievements,
   cvProjects,
+  cvPublications,
   cvSkills,
   education,
   experience,
@@ -192,6 +193,10 @@ export default function CvPage() {
                 <Bullets items={project.bullets} />
               </div>
             ))}
+          </CvSection>
+
+          <CvSection title="Publications">
+            <AsideList items={cvPublications} />
           </CvSection>
 
           <CvSection title="Problem Solving">
