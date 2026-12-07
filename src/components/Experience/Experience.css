@@ -1,4 +1,8 @@
 /* Vertical timeline: a line down the left, a dot per entry, a card to the right. */
+.timeline-wrapper {
+  position: relative;
+}
+
 .timeline {
   position: relative;
   list-style: none;
@@ -14,7 +18,20 @@
   bottom: 8px;
   left: 7px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent), var(--border));
+  background: var(--border);
+}
+
+/* The progress line sits on top of the grey track and is scaled by scroll position. */
+.timeline__progress {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-hover));
+  box-shadow: 0 0 8px rgba(100, 255, 218, 0.6);
+  transform-origin: top; /* grow downwards, like anchorPoint (0.5, 0) */
+  z-index: 1;
 }
 
 .timeline__item {
@@ -30,17 +47,51 @@
   position: absolute;
   top: 22px;
   left: -32px;
+  z-index: 2; /* above the progress line */
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: var(--bg);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 12px rgba(100, 255, 218, 0.4);
+  border: 2px solid var(--border);
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform var(--transition);
 }
 
-/* The current job gets a filled dot. :first-child = the first item in the list. */
-.timeline__item:first-child .timeline__dot {
+/* Reached by the progress line: filled teal with a glow. */
+.timeline__dot--reached {
   background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(100, 255, 218, 0.7);
+}
+
+/* The current job: a ring that keeps expanding and fading, like a "live" indicator. */
+.timeline__dot--current::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  animation: timeline-pulse 2s ease-out infinite;
+}
+
+@keyframes timeline-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Hovering a card enlarges its dot. */
+.timeline__item:hover .timeline__dot {
+  transform: scale(1.25);
 }
 
 .timeline__card {
@@ -108,7 +159,8 @@
     height: 14px;
   }
 
-  .timeline::before {
+  .timeline::before,
+  .timeline__progress {
     left: 6px;
   }
 
