@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  Template for every project detail page. At build time vite.config.js copies it to
+  dist/projects/<id>/index.html, one per project in src/data/projects.js, replacing the
+  __PROJECT_…__ tokens with that project's title, description, URL and image.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>__PROJECT_TITLE__</title>
+    <meta name="description" content="__PROJECT_DESCRIPTION__" />
+    <meta name="author" content="Maria Sultana" />
+    <link rel="canonical" href="__PROJECT_URL__" />
+    <meta name="theme-color" content="#050c14" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Maria Sultana" />
+    <meta property="og:url" content="__PROJECT_URL__" />
+    <meta property="og:title" content="__PROJECT_TITLE__" />
+    <meta property="og:description" content="__PROJECT_DESCRIPTION__" />
+    <meta property="og:image" content="__PROJECT_IMAGE__" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif; color: #ccd6f6; background: #050c14">
+        This page needs JavaScript. <a href="/" style="color: #64ffda">Back to the portfolio</a>
+      </p>
+    </noscript>
+    <script type="module" src="/src/pages/project/main.jsx"></script>
+  </body>
+</html>

@@ -13,12 +13,14 @@ const CATEGORY_ICONS = {
  * The picture at the top of a project card: the screenshot if the project has one,
  * otherwise a dark teal-tinted placeholder with the category icon and project name.
  * Conditional rendering, like `if let image { Image(image) } else { Placeholder() }`.
+ * `loading`: 'lazy' (default) waits until the image is near the screen; the detail page
+ * passes 'eager' because its image is visible straight away.
  */
-export default function ProjectImage({ project }) {
+export default function ProjectImage({ project, loading = 'lazy' }) {
   if (project.image) {
     return (
       <div className="project-image">
-        <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" />
+        <img src={project.image} alt={`Screenshot of ${project.title}`} loading={loading} decoding="async" />
       </div>
     )
   }

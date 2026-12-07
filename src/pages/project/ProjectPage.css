@@ -1,0 +1,194 @@
+.project-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter) var(--space-6);
+}
+
+/* ---------- Top: text on the left, screenshot on the right ---------- */
+.project-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-hero__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: var(--space-3);
+}
+
+.project-hero__title {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+}
+
+.project-hero__context {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.project-hero__description {
+  margin: var(--space-3) 0;
+  color: var(--text-muted);
+}
+
+.project-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.project-hero__actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- Body: overview, feature lists, tech stack ---------- */
+.project-body {
+  max-width: 780px; /* shorter lines are easier to read */
+}
+
+.project-block {
+  margin-top: var(--space-5);
+}
+
+.project-block__title {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-3);
+}
+
+/* The teal "▹ " before each heading, drawn by CSS rather than typed into the text. */
+.project-block__title::before {
+  content: '▹ ';
+  color: var(--accent);
+}
+
+.project-block__text {
+  color: var(--text-muted);
+}
+
+.project-block__text + .project-block__text {
+  margin-top: var(--space-3);
+}
+
+.project-block__list {
+  padding-left: 1.2em;
+  color: var(--text-muted);
+}
+
+.project-block__list li + li {
+  margin-top: var(--space-2);
+}
+
+.project-block__list li::marker {
+  color: var(--accent);
+}
+
+.project-stack {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Each row is a two-column grid: a fixed label column, then the value. */
+.project-stack__row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-3);
+  padding: 12px var(--space-3);
+}
+
+.project-stack__row + .project-stack__row {
+  border-top: 1px solid var(--border);
+}
+
+.project-stack dt {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.project-stack dd {
+  color: var(--text);
+}
+
+/* ---------- Previous / next project ---------- */
+.project-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.project-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.project-pager__link:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.project-pager__link--next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.project-pager__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.project-page__missing {
+  text-align: center;
+  padding: var(--space-6) 0;
+}
+
+/* ---------- Phones and narrow tablets: stack everything ---------- */
+@media (max-width: 768px) {
+  .project-hero {
+    grid-template-columns: 1fr;
+  }
+
+  /* Screenshot above the text on small screens, like a header image. */
+  .project-hero .project-image {
+    order: -1;
+  }
+
+  .project-stack__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .project-pager {
+    grid-template-columns: 1fr;
+  }
+}
