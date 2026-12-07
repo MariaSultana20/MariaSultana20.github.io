@@ -4,7 +4,23 @@
   sheet matches the PDF at 100% zoom: 8.5in wide (US Letter) with 0.5in side margins.
 */
 .cv-page {
-  padding: var(--space-5) var(--gutter);
+  position: relative;
+  padding: var(--space-5) var(--gutter) var(--space-6);
+}
+
+/* The "desk" behind the paper: a faint dot grid with soft teal and violet glows.
+   A fixed pseudo-element (an extra layer drawn by CSS, like a background CALayer) stays put
+   while the paper scrolls over it. Fixed backgrounds on the body itself stutter on iOS. */
+.cv-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(100, 255, 218, 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 90% 100%, rgba(167, 139, 250, 0.09), transparent 70%),
+    radial-gradient(rgba(136, 146, 176, 0.16) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--bg);
 }
 
 .cv-paper {
@@ -20,7 +36,12 @@
   font-size: 10pt;
   line-height: 1.22;
   -webkit-font-smoothing: auto;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 3px;
+  /* A thin teal edge glow plus a deep drop shadow, so the sheet looks lifted off the desk. */
+  box-shadow:
+    0 0 0 1px rgba(100, 255, 218, 0.18),
+    0 0 60px rgba(100, 255, 218, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
 .cv-paper a {
@@ -195,9 +216,33 @@
     padding: 0;
   }
 
+  .cv-page::before {
+    display: none;
+  }
+
   .cv-paper {
     max-width: none;
     padding: 0;
     box-shadow: none;
+    line-height: 1.17;
+  }
+
+  .cv-bullets li + li {
+    margin-top: 1pt;
+  }
+
+  .cv-entry + .cv-entry {
+    margin-top: 3pt;
+  }
+
+  /* Page breaks: never split an entry or a bullet across pages, and never leave a
+     section title alone at the bottom of a page. */
+  .cv-heading,
+  .cv-bullets li {
+    break-inside: avoid;
+  }
+
+  .cv-section__title {
+    break-after: avoid;
   }
 }
