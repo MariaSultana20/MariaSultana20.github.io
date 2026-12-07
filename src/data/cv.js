@@ -117,15 +117,17 @@ export const problemSolving = [
   },
 ]
 
-export const programmingContests = contestResults.map((result) => ({
-  content: { b: `${result.place}, ${result.contest}` },
-  aside: [
-    { i: result.date },
-    result.team ? ` | ${result.team}` : '',
-    result.standings ? ' ' : '',
-    result.standings ? link(result.standings, 'Standings') : '',
-  ],
-}))
+export const programmingContests = contestResults
+  .filter((result) => !result.hideOnCv)
+  .map((result) => ({
+    content: { b: `${result.place}, ${result.contest}` },
+    aside: [
+      { i: result.date },
+      result.team ? ` | ${result.team}` : '',
+      result.standings ? ' ' : '',
+      result.standings ? link(result.standings, 'Standings') : '',
+    ],
+  }))
 
 export const cvAchievements = achievements.map((item) => ({
   content: [{ b: item.title }, item.link ? ' ' : '', item.link ? link(item.link.href, item.link.label) : ''],

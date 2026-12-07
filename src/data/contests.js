@@ -26,6 +26,7 @@ export const problemsSolved = {
 
 // Newest first. `team` and `standings` are optional: leave one out and the
 // card simply skips that line or link (like an optional property in Swift).
+// `hideOnCv: true` keeps a result on the home page but off the CV.
 export const contestResults = [
   {
     id: 'icpc-dhaka-2024',
@@ -45,6 +46,7 @@ export const contestResults = [
   },
   {
     id: 'srbd-code-contest-2024',
+    hideOnCv: true,
     place: 'Advanced to Round 2',
     contest: 'SRBD Code Contest 2024',
     date: 'Sep 2024',
@@ -89,6 +91,7 @@ export const contestResults = [
   },
   {
     id: 'iujpc-2022',
+    hideOnCv: true,
     place: '52nd / 82 teams',
     contest: 'Inter-University Junior Programming Contest 2022',
     date: 'Aug 2022',
