@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { FaAt, FaGithub, FaGlobe, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaAt, FaGithub, FaGlobe, FaLinkedin, FaMapMarkerAlt, FaMobileAlt } from 'react-icons/fa'
 import { HiDownload } from 'react-icons/hi'
 import PageHeader from '../../components/PageHeader/PageHeader'
 import Footer from '../../components/Contact/Footer'
@@ -21,6 +21,7 @@ import './CvPage.css'
 
 // Contact-row icon keys (from cv.js) → icon components, matching the CV's FontAwesome icons.
 const ICONS = {
+  phone: FaMobileAlt,
   email: FaAt,
   location: FaMapMarkerAlt,
   linkedin: FaLinkedin,
@@ -150,7 +151,7 @@ export default function CvPage() {
                         {index > 0 && <span className="cv-sep">| </span>}
                         <Icon aria-hidden="true" />
                         {item.href ? (
-                          <a href={item.href} target={item.icon === 'email' ? undefined : '_blank'} rel="noopener noreferrer">
+                          <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
                             {item.text}
                           </a>
                         ) : (
@@ -179,7 +180,7 @@ export default function CvPage() {
 
           <CvSection title="Projects">
             {cvProjects.map((project) => (
-              <div key={project.tech} className="cv-entry">
+              <div key={project.id} className="cv-entry">
                 {/* The template's \resumeProjectHeading: name + dates, then the tech stack. */}
                 <div className="cv-heading">
                   <div className="cv-row cv-row--small">
