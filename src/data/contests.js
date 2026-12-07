@@ -69,7 +69,7 @@ export const contestResults = [
     place: '57th / 113 teams',
     contest: 'IUT 11th National ICT Fest Programming Contest 2024',
     date: 'Apr 2024',
-    team: 'Team MIST decoders',
+    team: 'Team MIST_decoders',
     standings: standings.iutIupc2024,
   },
   {
@@ -92,7 +92,7 @@ export const contestResults = [
     place: '52nd / 82 teams',
     contest: 'Inter-University Junior Programming Contest 2022',
     date: 'Aug 2022',
-    team: 'Team MIST UpsideDown',
+    team: 'Team MIST_UpsideDown',
     standings: standings.iujpc2022,
   },
 ]
