@@ -3,6 +3,15 @@
 
 export const resume = '/Maria-Sultana-CV.pdf'
 
+// The CV as a web page (cv/index.html) and the project detail pages (/projects/<id>/).
+export const cvPage = '/cv/'
+export const projectPage = (id) => `/projects/${id}/`
+
+export const site = {
+  url: 'https://mariasultana20.github.io/',
+  label: 'mariasultana20.github.io',
+}
+
 // Formspree form ID for the contact form: the part after /f/ in https://formspree.io/f/xzeelnpq
 // Not a secret; it's visible in the page source by design. Messages go to Maria's inbox.
 export const formspreeId = 'xzeelnpq'
@@ -32,6 +41,21 @@ export const projects = {
   smartCafeteria: 'https://github.com/MdSadiqulAlam/smart_cafeteria',
   bongoJourney: 'https://github.com/jawads12/BongoJourney.AI',
   smartPrinting: 'https://github.com/MariaSultana20/Smart-Printing-Shop',
+}
+
+// Extra links shown on the project detail pages.
+export const projectExtras = {
+  smartCafeteriaDemo: 'https://github.com/MdSadiqulAlam/smart_cafeteria/blob/main/SmartCafeteria_demo.mp4',
+  bongoJourneyDemo: 'https://youtu.be/qewAy6irzoY',
+  smartPrintingServer: 'https://github.com/MariaSultana20/Smart-Printing-Shop/tree/smart-printer-server',
+  smartPrintingClient: 'https://github.com/MariaSultana20/Smart-Printing-Shop/tree/smart-printer-client',
+}
+
+// Course certificates (CV page).
+export const certificates = {
+  iosBootcamp: 'https://ude.my/UC-bb2b1c90-5907-4c0a-963d-cc8c6c62e8d7',
+  swiftConcurrency: 'https://ude.my/UC-53a0891f-fe5e-4e85-bc0a-dc6ff52d8942',
+  mvvmCombine: 'https://ude.my/UC-90f2df43-f470-4839-a8ff-ecc3dbb75721',
 }
 
 export const contests = {
