@@ -150,7 +150,7 @@ export const cvSkills = [
   {
     label: 'iOS',
     value:
-      'SwiftUI, UIKit, Auto Layout, SnapKit, Combine, ReactiveSwift, Swift Concurrency (async/await, Actors), Core Data, SwiftData, Core Location, WidgetKit, Live Activities, AVFoundation, Core ML, ARKit, StoreKit, CocoaPods',
+      'SwiftUI, UIKit, Auto Layout, Combine, ReactiveSwift, Swift Concurrency (async/await, Actors), Core Data, SwiftData, Core Location, WidgetKit, Live Activities, AVFoundation, Core ML, ARKit, StoreKit, CocoaPods',
   },
   { label: 'Cross-Platform & Cloud', value: 'Flutter, Riverpod, Firebase (Auth, Cloud Firestore), Supabase' },
   { label: 'Web & Databases', value: 'React.js, Node.js, Express, Flask, MongoDB, Oracle SQL' },

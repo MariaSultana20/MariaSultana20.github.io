@@ -23,7 +23,6 @@ export const skills = [
   { name: 'SwiftData', category: 'ios', core: false },
   { name: 'async/await', category: 'ios', core: false },
   { name: 'Auto Layout', category: 'ios', core: false },
-  { name: 'SnapKit', category: 'ios', core: false },
   { name: 'Core Data', category: 'ios', core: false },
   { name: 'Core Location', category: 'ios', core: false },
   { name: 'Core ML', category: 'ios', core: false },
