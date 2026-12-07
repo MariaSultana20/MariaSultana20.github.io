@@ -46,7 +46,9 @@ A personal portfolio site for Maria Sultana. PLAN.md is the spec. It has every s
   - The labels sit inside a rotating group, so billboarding uses `inverse(parent rotation) × camera rotation`, not a plain copy of the camera's rotation.
 - `src/hooks/useActiveSection.js` drives the navbar highlight. The nav items are listed in `Navbar.jsx`.
 - Extra pages (Vite multi-page build, see `vite.config.js`). Each has its own HTML entry and bundle, so neither loads framer-motion or three.js:
-  - **CV page** `/cv/`: `cv/index.html` → `src/pages/cv/`. Content is in `src/data/cv.js`, copied from the LaTeX CV (minus the phone number). The navbar's Resume link opens it; its header has the Download PDF button. It is set in self-hosted CMU Serif (`public/fonts/cmu-serif-*.woff2`, Latin subset) to look like the PDF.
+  - **CV page** `/cv/`: `cv/index.html` → `src/pages/cv/`, set in self-hosted CMU Serif (`public/fonts/cmu-serif-*.woff2`, Latin subset) to look like LaTeX. The navbar's Resume link opens it; its header has the Download PDF button.
+  - `src/data/cv.js` **builds** most CV sections from the home page's data files (`profile.js`, `experience.js`, `projects.js` incl. `cvBullets`, `contests.js`, `achievements.js`, `publications.js`, `certifications.js`), so the CV and the portfolio stay in sync. Only the headline, contact rows and the CV's skills wording are written in `cv.js`. Edit the shared files, not the CV, to change content.
+  - **The CV PDF is generated, not committed.** `npm run build` runs `scripts/build-cv-pdf.js` after `vite build`: it serves `dist/` with Vite's preview server and prints `/cv/` with headless Chrome (`--print-to-pdf`) to `dist/Maria-Sultana-CV.pdf`. The `@media print` rules in `CvPage.css` shape the PDF. It needs Chrome (macOS app path, or `google-chrome` on the GitHub Actions runner; override with `CHROME_PATH`). The PDF doesn't exist under `npm run dev`; use `npm run build && npm run preview` to try the download.
   - **Project detail pages** `/projects/<id>/`: `projects/index.html` is a template. The `project-pages` plugin in `vite.config.js` writes one `dist/projects/<id>/index.html` per project in `projects.js` (with that project's title, description and image), and serves the template for those URLs in dev. Extra content is in `src/data/projectDetails.js`, taken from each repo's README and code. Static data only; no GitHub API calls at runtime.
   - Both pages use `src/components/PageHeader/` (logo, back link, actions slot).
   - Add new pages to `public/sitemap.xml` by hand.
@@ -95,7 +97,5 @@ There is no test framework or TypeScript. The project is plain JS/JSX (ES module
 
 ## Content rules
 
-- The phone number in the CV must **never** appear on the site.
-- Static assets in `public/`:
-  - `Maria-Sultana-CV.pdf`, which the Resume and Download CV buttons link to
-  - The committed CV has no phone number. Before committing a replacement CV, check its text, links and metadata for the phone number.
+- The phone number (the `phone` constant in `src/data/cv.js`, deliberately not in `links.js`, so it stays out of the home page's bundle) appears **only** in the CV page's header, and therefore in the generated CV PDF. Never show it anywhere else on the site (home page, project pages, meta tags, JSON-LD).
+- The CV PDF (`/Maria-Sultana-CV.pdf`, linked by the hero's Download CV and the CV page's Download PDF) is generated at build time from `/cv/`. Don't commit a PDF to `public/`.

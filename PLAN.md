@@ -19,7 +19,7 @@ A personal portfolio site inspired by [mdyasin044/MyPortfolio](https://mdyasin04
 | LeetCode | https://leetcode.com/u/Maria_Sultana/ |
 | VJudge | https://vjudge.net/user/13118910 |
 
-The phone number (`tel:+8801757672780`) is in the CV but is **not** shown on the site.
+The phone number (`tel:+8801757672780`) is shown **only** in the CV page's header (and the generated CV PDF), nowhere else on the site.
 
 **Work**
 | Name | URL |
@@ -241,7 +241,7 @@ Project data lives in `src/data/projects.js`.
   - Create a free form at formspree.io and put its endpoint ID in `src/data/links.js`.
   - Show success and error states.
   - Add a honeypot field to block spam.
-- Email: mariasultanaprofessional@gmail.com. The phone number is **not** shown publicly.
+- Email: mariasultanaprofessional@gmail.com. The phone number is shown only on the CV page (`/cv/`).
 - Social icons: GitHub, LinkedIn, Codeforces, CodeChef, LeetCode
 - Footer: "Designed & built by Maria Sultana · © 2026"
 
@@ -305,4 +305,4 @@ maria-portfolio/
 - [ ] Project screenshots: later. Placeholders are shown until they're added.
 - [x] Formspree endpoint ID (`xzeelnpq`, in `src/data/links.js`)
 - [x] GitHub repo `MariaSultana20.github.io` created; deployed by `.github/workflows/deploy.yml`
-- [x] CV without the phone number (`public/Maria-Sultana-CV.pdf`)
+- [x] CV PDF generated from the `/cv/` page at build time (`scripts/build-cv-pdf.js`)
