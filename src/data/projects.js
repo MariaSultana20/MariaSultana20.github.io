@@ -23,7 +23,7 @@ export const projects = [
     date: 'Aug 2025 – Present',
     tech: ['Swift', 'UIKit', 'SwiftUI', 'WidgetKit', 'ActivityKit', 'Combine', 'Swift Concurrency'],
     description:
-      "Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung Research & Development Bangladesh (SRBD).",
+      "Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh (SRBD).",
     // Featured card only: 3–4 highlight bullets.
     highlights: [
       'Proposed and delivered a proof-of-concept Widget (WidgetKit) and Live Activities for a core module',

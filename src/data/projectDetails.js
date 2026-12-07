@@ -14,7 +14,7 @@ import { projectExtras } from './links'
 
 export const projectDetails = {
   smartthings: {
-    context: 'Production app · Samsung Research & Development Bangladesh (SRBD) · closed source',
+    context: 'Production app · Samsung R&D Institute Bangladesh (SRBD) · closed source',
     overview: [
       "SmartThings is Samsung's smart-home app. It connects, monitors and controls devices from hundreds of brands (Samsung TVs and appliances, Ring, Nest, Philips Hue and more) in one place, with scenes, routines, shared control, energy monitoring and notifications. On the App Store it holds a 4.6 rating from more than 870,000 reviews.",
       "I work on the iOS app as part of a cross-functional engineering organisation of 50+ people, collaborating with Samsung's Suwon headquarters in South Korea on feature design, technical implementation and business requirements.",

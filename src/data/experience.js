@@ -8,7 +8,7 @@ export const experience = [
     id: 'samsung',
     kind: 'mobile',
     role: 'iOS Software Engineer, SmartThings iOS',
-    organization: 'Samsung Research & Development Bangladesh (SRBD)',
+    organization: 'Samsung R&D Institute Bangladesh (SRBD)',
     period: 'Aug 2025 – Present',
     location: 'Dhaka, Bangladesh',
     link: { label: 'SmartThings on the App Store', cvLabel: '[App Store Link]', href: work.smartThingsAppStore },
