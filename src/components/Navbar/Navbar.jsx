@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { HiMenu, HiX } from 'react-icons/hi'
-import { resume } from '../../data/links'
+import { cvPage } from '../../data/links'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import './Navbar.css'
 
@@ -77,8 +77,8 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            {/* rel="noopener noreferrer" is a safety habit for links that open a new tab. */}
-            <a href={resume} className="navbar__resume" target="_blank" rel="noopener noreferrer">
+            {/* Opens the CV page (/cv/), which has its own Download PDF button. */}
+            <a href={cvPage} className="navbar__resume">
               Resume
             </a>
           </li>

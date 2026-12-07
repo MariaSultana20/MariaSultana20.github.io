@@ -1,5 +1,7 @@
+import { HiArrowRight } from 'react-icons/hi'
 import ProjectImage from './ProjectImage'
 import { projectLink } from './projectLink'
+import { projectPage } from '../../data/links'
 
 /** One card in the projects grid. */
 export default function ProjectCard({ project }) {
@@ -24,16 +26,21 @@ export default function ProjectCard({ project }) {
           ))}
         </ul>
 
-        {/* aria-label names the project, so screen readers don't hear several identical "GitHub" links. */}
-        <a
-          className="project-card__link"
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} on ${label}`}
-        >
-          <Icon aria-hidden="true" /> {label}
-        </a>
+        {/* aria-labels name the project, so screen readers don't hear several identical "Details" or "GitHub" links. */}
+        <div className="project-card__links">
+          <a className="project-card__link" href={projectPage(project.id)} aria-label={`${project.title} details`}>
+            Details <HiArrowRight aria-hidden="true" />
+          </a>
+          <a
+            className="project-card__link"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} on ${label}`}
+          >
+            <Icon aria-hidden="true" /> {label}
+          </a>
+        </div>
       </div>
     </article>
   )

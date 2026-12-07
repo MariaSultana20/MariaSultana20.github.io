@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import ProjectImage from './ProjectImage'
 import { projectLink } from './projectLink'
 import { reveal } from '../../lib/motion'
+import { projectPage } from '../../data/links'
 
 /** The wide card for the `featured: true` project. It always sits above the filter tabs. */
 export default function FeaturedProject({ project }) {
@@ -32,9 +33,14 @@ export default function FeaturedProject({ project }) {
           ))}
         </ul>
 
-        <a className="button button--primary featured-project__button" href={href} target="_blank" rel="noopener noreferrer">
-          <Icon aria-hidden="true" /> View on {label}
-        </a>
+        <div className="featured-project__actions">
+          <a className="button button--primary featured-project__button" href={projectPage(project.id)}>
+            View details
+          </a>
+          <a className="button featured-project__button" href={href} target="_blank" rel="noopener noreferrer">
+            <Icon aria-hidden="true" /> View on {label}
+          </a>
+        </div>
       </div>
     </motion.article>
   )

@@ -91,11 +91,17 @@
   color: var(--accent);
 }
 
+.featured-project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
 .featured-project__button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-4);
 }
 
 /* ---------- Filter tabs ---------- */
@@ -182,12 +188,19 @@
   font-size: 0.95rem;
 }
 
+/* The row of links at the bottom of a card: "Details" and GitHub / App Store. */
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto; /* pushes the links to the bottom of the card, like a Spacer() above them */
+  padding-top: var(--space-2);
+}
+
 .project-card__link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-top: auto; /* pushes the link to the bottom of the card, like a Spacer() above it */
-  padding-top: var(--space-2);
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }
