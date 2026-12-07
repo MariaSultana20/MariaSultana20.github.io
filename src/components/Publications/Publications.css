@@ -1,0 +1,69 @@
+/* Two cards side by side on wide screens, stacked on phones (same auto-fill trick as the project grid). */
+.publications {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.publication {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.publication:hover {
+  border-color: rgba(100, 255, 218, 0.45);
+  transform: translateY(-2px);
+}
+
+.publication__icon {
+  flex-shrink: 0;
+  margin-top: 4px;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.publication__title {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.publication__authors {
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.publication__authors strong {
+  color: var(--text);
+}
+
+.publication__venue {
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.publication__meta {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.publication__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}

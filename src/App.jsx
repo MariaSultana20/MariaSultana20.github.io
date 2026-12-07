@@ -5,6 +5,7 @@ import About from './components/About/About'
 import Experience from './components/Experience/Experience'
 import Skills from './components/Skills/Skills'
 import Projects from './components/Projects/Projects'
+import Publications from './components/Publications/Publications'
 import CompetitiveProgramming from './components/CompetitiveProgramming/CompetitiveProgramming'
 import Achievements from './components/Achievements/Achievements'
 import Contact from './components/Contact/Contact'
@@ -31,6 +32,7 @@ export default function App() {
         <Experience />
         <Skills />
         <Projects />
+        <Publications />
         <CompetitiveProgramming />
         <Achievements />
         <Contact />
