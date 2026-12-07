@@ -1,9 +1,11 @@
 // Experience timeline entries (PLAN.md §3.4), newest first.
+// `kind` picks the icon in the timeline badge: 'mobile', 'qa', 'leadership' or 'mentoring'.
 import { work } from './links'
 
 export const experience = [
   {
     id: 'samsung',
+    kind: 'mobile',
     role: 'iOS Software Engineer, SmartThings iOS',
     organization: 'Samsung R&D Institute Bangladesh (SRBD)',
     period: 'Aug 2025 – Present',
@@ -20,6 +22,7 @@ export const experience = [
   },
   {
     id: 'nogor',
+    kind: 'qa',
     role: 'Industrial Trainee (Software Engineering, QA)',
     organization: 'Nogor Solutions Limited',
     period: 'Feb 2024 – Mar 2024',
@@ -30,6 +33,7 @@ export const experience = [
   },
   {
     id: 'mist-vp',
+    kind: 'leadership',
     role: 'Vice President, Committee of Competitive Programming',
     organization: 'MIST Computer Club',
     period: 'Dec 2023 – Jun 2025',
@@ -37,6 +41,7 @@ export const experience = [
   },
   {
     id: 'mist-member',
+    kind: 'mentoring',
     role: 'Executive Member',
     organization: 'MIST Computer Club',
     period: 'May 2023 – Dec 2023',
