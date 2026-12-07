@@ -1,4 +1,5 @@
-// Experience timeline entries (PLAN.md §3.4), newest first.
+// Experience entries, newest first. Shared by the Experience timeline (home page) and the
+// CV page (src/data/cv.js), so both always say the same thing.
 // `kind` picks the icon in the timeline badge: 'mobile', 'qa', 'leadership' or 'mentoring'.
 import { work } from './links'
 
@@ -7,28 +8,33 @@ export const experience = [
     id: 'samsung',
     kind: 'mobile',
     role: 'iOS Software Engineer, SmartThings iOS',
-    organization: 'Samsung R&D Institute Bangladesh (SRBD)',
+    organization: 'Samsung Research & Development Bangladesh (SRBD)',
     period: 'Aug 2025 – Present',
-    location: 'Dhaka',
-    link: { label: 'SmartThings on the App Store', href: work.smartThingsAppStore },
+    location: 'Dhaka, Bangladesh',
+    link: { label: 'SmartThings on the App Store', cvLabel: '[App Store Link]', href: work.smartThingsAppStore },
     bullets: [
-      'Develop and maintain iOS features for SmartThings, a large-scale IoT app used by millions, in a 50+ member engineering organization.',
-      'Built a Widget with WidgetKit and Live Activities for a core SmartThings module.',
-      'Implemented Camera Service features for Ring, Arlo, Google Nest, Aqara, Aeotec and Matter-based cameras.',
-      'Refactored the Camera module for faster loading and fixed critical production crashes using TDD.',
-      "Work with Samsung's Suwon HQ on feature design and technical implementation.",
+      'Developed and maintained iOS features for SmartThings, a large-scale IoT application used by millions of users, within a cross-functional engineering organization of 50+ members.',
+      'Completed the iOS onboarding training project with excellent results, building a full app from scratch in Swift and UIKit using MVVM-C, ReactiveSwift, and a Redux-style unidirectional data flow architecture (Store, Actions, Reducers, State), and achieved over 97% code coverage through Test-Driven Development (TDD).',
+      'Proposed new features for the SmartThings app and delivered a proof of concept (POC) iOS Widget using WidgetKit and Live Activities for a core SmartThings module.',
+      'Implemented Camera Service features supporting Ring, Arlo, Google Nest, Aqara, Aeotec, and Matter-based cameras.',
+      'Refactored the Camera module, reducing module hang time by 30%; resolved critical production issues, including application crashes, and improved code maintainability through TDD.',
+      'Migrated reactive code from ReactiveSwift to Combine on a tight timeline, modernizing the codebase with current Apple frameworks alongside Swift Concurrency.',
+      "Collaborated with Samsung's Suwon headquarters (South Korea) on feature design, technical implementation, and business requirements.",
+      'Created UML class, activity, and sequence diagrams that improved the clarity and usability of module documentation for engineering stakeholders.',
+      'Leveraged agentic AI coding tools (Claude, OpenAI Codex, ChatGPT, Gemini) and Samsung internal AI tools to accelerate development and support code analysis workflows.',
     ],
-    tech: ['Swift', 'UIKit', 'SwiftUI', 'MVVM-C', 'ReactiveSwift', 'Combine', 'Swift Concurrency', 'Redux architecture'],
+    tech: ['Swift', 'UIKit', 'SwiftUI', 'WidgetKit', 'Live Activities', 'MVVM-C', 'ReactiveSwift', 'Combine', 'Swift Concurrency', 'Redux architecture', 'TDD'],
   },
   {
     id: 'nogor',
     kind: 'qa',
-    role: 'Industrial Trainee (Software Engineering, QA)',
+    role: 'Software Engineering Intern (Industrial Training), Quality Assurance',
     organization: 'Nogor Solutions Limited',
     period: 'Feb 2024 – Mar 2024',
-    location: 'Gulshan, Dhaka',
+    location: 'Gulshan, Dhaka, Bangladesh',
     bullets: [
-      'Wrote an SRS, ran end-to-end testing, found critical defects and suggested user-flow improvements based on HCI principles.',
+      'Authored an SRS, performed end-to-end testing, surfaced critical defects, and recommended user-flow improvements using HCI principles.',
+      'Collaborated with system analysts to understand architectural patterns and professional software-delivery practices.',
     ],
   },
   {
@@ -37,7 +43,8 @@ export const experience = [
     role: 'Vice President, Committee of Competitive Programming',
     organization: 'MIST Computer Club',
     period: 'Dec 2023 – Jun 2025',
-    bullets: ['Led committee operations and coordinated competitive-programming events.'],
+    location: 'Dhaka, Bangladesh',
+    bullets: ['Led committee operations and coordinated competitive-programming events for the university computer club.'],
   },
   {
     id: 'mist-member',
@@ -45,6 +52,7 @@ export const experience = [
     role: 'Executive Member',
     organization: 'MIST Computer Club',
     period: 'May 2023 – Dec 2023',
-    bullets: ['Mentored junior students in competitive programming.'],
+    location: 'Dhaka, Bangladesh',
+    bullets: ['Mentored junior students in competitive programming and structured problem-solving.'],
   },
 ]

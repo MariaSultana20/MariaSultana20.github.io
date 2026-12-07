@@ -1,4 +1,5 @@
 // Competitive programming content (PLAN.md §3.7).
+// Shared by the Competitive Programming section (home page) and the CV page.
 import { contests as standings, profiles } from './links'
 
 // Static values, no live API call. Update these by hand when the rating changes.
@@ -13,6 +14,7 @@ export const codeforces = {
 export const codechef = {
   handle: 'maria_sultana',
   stars: '3★',
+  starsLabel: '3-star', // the CV's wording
   maxRating: 1663,
   url: profiles.codechef,
 }
@@ -28,9 +30,9 @@ export const contestResults = [
   {
     id: 'icpc-dhaka-2024',
     place: '33rd / 309 teams',
-    contest: 'ICPC Asia Dhaka Regional 2024',
+    contest: 'ICPC Asia Dhaka Regional Contest 2024',
     date: 'Dec 2024',
-    team: 'Team MIST FrostByte 2.0',
+    team: 'Team MIST_FrostByte_2.0',
     standings: standings.icpcDhaka2024,
   },
   {
@@ -38,7 +40,7 @@ export const contestResults = [
     place: '56th / 114 teams',
     contest: 'BUET Inter-University Programming Contest 2024',
     date: 'Nov 2024',
-    team: 'Team MIST FrostByte 2.0',
+    team: 'Team MIST_FrostByte_2.0',
     standings: standings.buetIupc2024,
   },
   {
@@ -72,7 +74,7 @@ export const contestResults = [
   },
   {
     id: 'luna-2023',
-    place: '7th / 140+',
+    place: '7th / 140+ participants',
     contest: "Luna Shamsuddoha All Girls' Programming Contest 2023",
     date: 'May 2023',
     standings: standings.lunaShamsuddoha2023,
@@ -82,7 +84,7 @@ export const contestResults = [
     place: '6th / 104 teams',
     contest: "National Girls' Programming Contest 2022",
     date: 'Feb 2023',
-    team: 'Team MIST Object Grind',
+    team: 'Team MIST_Object_Grind',
     standings: standings.ngpc2022,
   },
   {

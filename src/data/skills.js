@@ -21,6 +21,15 @@ export const skills = [
   { name: 'ReactiveSwift', category: 'ios', core: true },
   { name: 'AVFoundation', category: 'ios', core: false },
   { name: 'SwiftData', category: 'ios', core: false },
+  { name: 'async/await', category: 'ios', core: false },
+  { name: 'Auto Layout', category: 'ios', core: false },
+  { name: 'SnapKit', category: 'ios', core: false },
+  { name: 'Core Data', category: 'ios', core: false },
+  { name: 'Core Location', category: 'ios', core: false },
+  { name: 'Core ML', category: 'ios', core: false },
+  { name: 'ARKit', category: 'ios', core: false },
+  { name: 'StoreKit', category: 'ios', core: false },
+  { name: 'CocoaPods', category: 'ios', core: false },
 
   // Cross-platform
   { name: 'Flutter', category: 'cross', core: true },
@@ -57,6 +66,14 @@ export const skills = [
   { name: 'Agile', category: 'practices', core: false },
   { name: 'Jira', category: 'practices', core: false },
   { name: 'AI Agent', category: 'practices', core: true },
+  { name: 'MVVM', category: 'practices', core: false },
+  { name: 'REST APIs', category: 'practices', core: false },
+  { name: 'Xcode', category: 'practices', core: false },
+  { name: 'Instruments', category: 'practices', core: false },
+  { name: 'CI/CD', category: 'practices', core: false },
+  { name: 'GitHub', category: 'practices', core: false },
+  { name: 'Confluence', category: 'practices', core: false },
+  { name: 'Slack', category: 'practices', core: false },
 ]
 
 // Quick lookup: category id → colour, e.g. categoryColor.ios === '#f05138'

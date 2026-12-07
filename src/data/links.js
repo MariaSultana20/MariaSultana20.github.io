@@ -1,5 +1,4 @@
 // Every external link on the site lives here, so components import from one place.
-// The phone number from the CV is intentionally NOT included.
 
 export const resume = '/Maria-Sultana-CV.pdf'
 
@@ -19,6 +18,7 @@ export const formspreeId = 'xzeelnpq'
 export const contact = {
   email: 'mailto:mariasultanaprofessional@gmail.com',
   emailAddress: 'mariasultanaprofessional@gmail.com',
+  // The phone number is NOT here on purpose: it lives in cv.js, which only the CV page loads.
 }
 
 export const profiles = {

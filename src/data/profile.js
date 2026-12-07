@@ -11,10 +11,11 @@ export const tagline =
 
 export const location = 'Dhaka, Bangladesh'
 
+// Also the CV page's Professional Summary.
 export const summary =
-  'Software engineer with 1+ year of production iOS experience building Samsung SmartThings features. ' +
-  'Delivers maintainable Swift applications using UIKit, SwiftUI, TDD, and modern concurrency; ' +
-  'brings strong algorithms foundations from 1,600+ solved problems and ICPC competition.'
+  'Software engineer with 1.3+ year of production iOS experience building Samsung SmartThings features. ' +
+  'Delivers maintainable Swift applications using UIKit, SwiftUI, TDD, and modern concurrency, using agentic AI tools ' +
+  'to accelerate delivery; brings strong algorithms foundations from 1,600+ solved problems and ICPC competition.'
 
 // Files in public/ are served from the site root, so public/images/profile.jpg → /images/profile.jpg
 export const photo = {
