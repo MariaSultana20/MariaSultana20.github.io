@@ -90,6 +90,14 @@
   color: var(--text-muted);
 }
 
+.achievements__heading--spaced {
+  margin-top: var(--space-5);
+}
+
+.achievement__icon--course {
+  color: var(--accent);
+}
+
 @media (max-width: 768px) {
   .achievements {
     grid-template-columns: 1fr;
