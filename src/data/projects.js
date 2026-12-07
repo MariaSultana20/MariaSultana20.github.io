@@ -5,7 +5,8 @@
 // on the project. Until then the card shows a placeholder. No component changes needed.
 //
 // `cvBullets` are the bullet points the CV page (/cv/) shows for the project. The CV lists
-// every project except the featured one, which is already under Experience.
+// every project except the featured one (already under Experience) and any marked
+// `hideOnCv: true`, which stay on the home page only.
 //
 // Links: open-source projects set `github`. Closed-source apps set `appStore` instead,
 // and their card shows an App Store button.
@@ -52,6 +53,7 @@ export const projects = [
   },
   {
     id: 'clima',
+    hideOnCv: true,
     title: 'Clima — iOS Weather App',
     category: 'iOS',
     date: 'Jul 2026',

@@ -70,9 +70,10 @@ export const experience = jobs.map((job) => ({
   bullets: job.bullets,
 }))
 
-// Every project except the featured one (SmartThings is the Samsung job above).
+// Every project except the featured one (SmartThings is the Samsung job above)
+// and those marked `hideOnCv`.
 export const cvProjects = projects
-  .filter((project) => !project.featured)
+  .filter((project) => !project.featured && !project.hideOnCv)
   .map((project) => ({
     id: project.id,
     // "KeepFresh — iOS Expiry Tracker" → "KeepFresh: iOS Expiry Tracker"
