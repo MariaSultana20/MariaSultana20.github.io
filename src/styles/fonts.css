@@ -22,3 +22,41 @@
   font-style: normal;
   font-display: swap;
 }
+
+/*
+  CMU Serif: Computer Modern, the default LaTeX font, used by the CV page (/cv/) so it
+  looks like the PDF. Four files (regular, italic, bold, bold italic), subset to Latin.
+  The browser downloads a font only when a page actually uses it, so the home page never
+  fetches these.
+*/
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('/fonts/cmu-serif-500-roman.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('/fonts/cmu-serif-500-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('/fonts/cmu-serif-700-roman.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('/fonts/cmu-serif-700-italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

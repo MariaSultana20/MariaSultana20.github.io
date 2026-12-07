@@ -1,0 +1,203 @@
+/*
+  The CV page: a white "sheet of paper" on the dark site background, typeset to look like
+  the LaTeX PDF. Sizes are in pt, the unit LaTeX uses (10pt document, \small = 9pt), so the
+  sheet matches the PDF at 100% zoom: 8.5in wide (US Letter) with 0.5in side margins.
+*/
+.cv-page {
+  padding: var(--space-5) var(--gutter);
+}
+
+.cv-paper {
+  --cv-ink: #000;
+  --cv-link: #00f; /* LaTeX's \color{blue} */
+
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: 0.45in 0.5in 0.5in;
+  background: #fff;
+  color: var(--cv-ink);
+  font-family: 'CMU Serif', 'Latin Modern Roman', 'Computer Modern', Georgia, 'Times New Roman', serif;
+  font-size: 10pt;
+  line-height: 1.22;
+  -webkit-font-smoothing: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cv-paper a {
+  color: inherit;
+}
+
+.cv-paper a:hover {
+  text-decoration: underline;
+}
+
+.cv-paper :focus-visible {
+  outline-color: var(--cv-link);
+}
+
+/* The template's \resumeLink: blue italic. */
+.cv-paper .cv-link {
+  color: var(--cv-link);
+  font-style: italic;
+}
+
+/* ---------- Header (centred name and contact rows) ---------- */
+.cv-header {
+  text-align: center;
+  margin-bottom: 6pt;
+}
+
+.cv-header__name {
+  font-size: 24.88pt; /* LaTeX \Huge */
+  font-weight: 700;
+  font-variant: small-caps; /* \scshape */
+  line-height: 1.1;
+  margin-bottom: 3pt;
+}
+
+.cv-header__headline,
+.cv-header__contacts {
+  font-size: 9pt;
+}
+
+.cv-header__headline {
+  margin-bottom: 3pt;
+}
+
+.cv-header__contacts + .cv-header__contacts {
+  margin-top: 2pt;
+}
+
+.cv-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.cv-contact svg {
+  font-size: 0.95em;
+}
+
+.cv-sep {
+  white-space: pre; /* keep the spaces around "|" */
+}
+
+/* ---------- Sections ---------- */
+.cv-section {
+  margin-top: 6pt;
+}
+
+/* \titleformat{\section}{\scshape\large}…[\titlerule]: small caps, 12pt, a full-width rule. */
+.cv-section__title {
+  font-size: 12pt;
+  font-weight: 400;
+  font-variant: small-caps;
+  border-bottom: 0.4pt solid var(--cv-ink);
+  padding-bottom: 1pt;
+  margin-bottom: 4pt;
+}
+
+.cv-summary {
+  font-size: 9pt;
+  padding-left: 0.15in;
+}
+
+.cv-entry {
+  padding-left: 0.15in; /* \resumeSubHeadingListStart's leftmargin */
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 4pt;
+}
+
+/* A row with text on the left and text pushed to the right, like LaTeX's \hfill
+   (or an HStack with a Spacer in the middle). Wraps on narrow screens. */
+.cv-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1em;
+}
+
+.cv-row--small {
+  font-size: 9pt;
+}
+
+.cv-row__aside {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ---------- Bullet lists ---------- */
+.cv-bullets {
+  font-size: 9pt;
+  margin: 3pt 0 0 0.16in;
+  padding-left: 0.16in;
+  list-style: disc;
+}
+
+.cv-section > .cv-bullets {
+  margin-top: 0;
+}
+
+.cv-bullets li + li {
+  margin-top: 2pt;
+}
+
+.cv-bullets li::marker {
+  font-size: 0.85em;
+}
+
+.cv-skills {
+  list-style: none;
+  font-size: 9pt;
+  padding-left: 0.15in;
+}
+
+.cv-skills li + li {
+  margin-top: 3pt;
+}
+
+/* ---------- Phones: less margin around and inside the sheet ---------- */
+@media (max-width: 640px) {
+  .cv-page {
+    padding: var(--space-3) 0;
+  }
+
+  .cv-paper {
+    padding: 20px 16px;
+  }
+
+  .cv-header__name {
+    font-size: 20pt;
+  }
+}
+
+/* ---------- Printing the page (Cmd+P) gives a clean, one-colour CV ---------- */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.4in 0.5in;
+  }
+
+  .page-header,
+  .skip-link,
+  .footer {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .cv-page {
+    padding: 0;
+  }
+
+  .cv-paper {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+}
