@@ -45,6 +45,11 @@ A personal portfolio site for Maria Sultana. PLAN.md is the spec. It has every s
   - The radius is 18 on desktop and 16 on phones. At 18, the widest label ("Live Activities") can be clipped at the canvas edge when it swings to the front; 16 is the largest desktop radius that fits every label.
   - The labels sit inside a rotating group, so billboarding uses `inverse(parent rotation) × camera rotation`, not a plain copy of the camera's rotation.
 - `src/hooks/useActiveSection.js` drives the navbar highlight. The nav items are listed in `Navbar.jsx`.
+- Extra pages (Vite multi-page build, see `vite.config.js`). Each has its own HTML entry and bundle, so neither loads framer-motion or three.js:
+  - **CV page** `/cv/`: `cv/index.html` → `src/pages/cv/`. Content is in `src/data/cv.js`, copied from the LaTeX CV (minus the phone number). The navbar's Resume link opens it; its header has the Download PDF button. It is set in self-hosted CMU Serif (`public/fonts/cmu-serif-*.woff2`, Latin subset) to look like the PDF.
+  - **Project detail pages** `/projects/<id>/`: `projects/index.html` is a template. The `project-pages` plugin in `vite.config.js` writes one `dist/projects/<id>/index.html` per project in `projects.js` (with that project's title, description and image), and serves the template for those URLs in dev. Extra content is in `src/data/projectDetails.js`, taken from each repo's README and code. Static data only; no GitHub API calls at runtime.
+  - Both pages use `src/components/PageHeader/` (logo, back link, actions slot).
+  - Add new pages to `public/sitemap.xml` by hand.
 
 ## Git workflow
 
