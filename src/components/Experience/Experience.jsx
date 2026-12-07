@@ -1,13 +1,18 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { HiExternalLink } from 'react-icons/hi'
+import { HiAcademicCap, HiClipboardCheck, HiDeviceMobile, HiExternalLink, HiUserGroup } from 'react-icons/hi'
 import Section from '../Section/Section'
 import { experience } from '../../data/experience'
 import { revealWithDelay } from '../../lib/motion'
 import './Experience.css'
 
-// Distance from the top of an item to the centre of its dot (CSS: top 22px + half of 16px).
-const DOT_CENTER = 30
+// One icon per kind of role (the `kind` field in experience.js).
+const KIND_ICONS = {
+  mobile: HiDeviceMobile,
+  qa: HiClipboardCheck,
+  leadership: HiUserGroup,
+  mentoring: HiAcademicCap,
+}
 
 export default function Experience() {
   // useRef ≈ an IBOutlet: a handle on the real DOM element after it renders.
@@ -32,8 +37,12 @@ export default function Experience() {
     const list = listRef.current
     if (!list) return
     const lineEnd = progress * list.offsetHeight
-    // offsetTop = an item's distance from the top of the list (its frame.minY).
-    const count = [...list.children].filter((item) => item.offsetTop + DOT_CENTER <= lineEnd).length
+    // offsetTop = distance from the top of the parent (like frame.minY). An item's dot
+    // centre = item top + dot top + half the dot's height. Measured, so it also fits phones.
+    const count = [...list.children].filter((item) => {
+      const dot = item.querySelector('.timeline__dot')
+      return item.offsetTop + dot.offsetTop + dot.offsetHeight / 2 <= lineEnd
+    }).length
     setReachedCount(count)
   })
 
@@ -48,20 +57,22 @@ export default function Experience() {
           {experience.map((job, index) => (
             // Each entry fades up a little after the one above it.
             <motion.li key={job.id} className="timeline__item" {...revealWithDelay(index * 0.08)}>
-              {/* The dot on the line. Decorative, so hidden from screen readers.
-                  It fills in once the progress line reaches it; the current job also pulses. */}
-              <span
-                className={[
-                  'timeline__dot',
-                  index < reachedCount && 'timeline__dot--reached',
-                  index === 0 && 'timeline__dot--current',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                aria-hidden="true"
-              />
+              {/* The badge on the line. Decorative, so hidden from screen readers.
+                It lights up once the progress line reaches it; the current job is solid and pulses. */}
+            <span
+              className={[
+                'timeline__dot',
+                index < reachedCount && 'timeline__dot--reached',
+                index === 0 && 'timeline__dot--current',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              aria-hidden="true"
+            >
+              <JobIcon kind={job.kind} />
+            </span>
 
-              <article className="timeline__card">
+            <article className="timeline__card">
                 <header>
                   <h3 className="timeline__role">{job.role}</h3>
                   <p className="timeline__org">{job.organization}</p>
@@ -101,4 +112,11 @@ export default function Experience() {
       </div>
     </Section>
   )
+}
+
+function JobIcon({ kind }) {
+  // A component kept in a variable must start with a capital letter to be used as <Icon />.
+  // `??` falls back to the phone icon if `kind` is missing, like Swift's `??`.
+  const Icon = KIND_ICONS[kind] ?? HiDeviceMobile
+  return <Icon className="timeline__dot-icon" />
 }

@@ -1,4 +1,5 @@
-/* Vertical timeline: a line down the left, a dot per entry, a card to the right. */
+/* Vertical timeline: a line down the left, an icon badge per entry, a card to the right.
+   The badge is 40px wide, so its centre (and the line) sits 20px from the left. */
 .timeline-wrapper {
   position: relative;
 }
@@ -6,30 +7,31 @@
 .timeline {
   position: relative;
   list-style: none;
-  max-width: 820px;
-  padding-left: 32px;
+  max-width: 860px;
+  padding-left: 64px;
 }
 
-/* ::before draws the vertical line without an extra element in the HTML. */
+/* ::before draws the grey track without an extra element in the HTML.
+   It fades out at the bottom instead of stopping abruptly. */
 .timeline::before {
   content: '';
   position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 7px;
+  top: 36px;
+  bottom: 0;
+  left: 19px;
   width: 2px;
-  background: var(--border);
+  background: linear-gradient(to bottom, var(--border) 85%, transparent);
 }
 
 /* The progress line sits on top of the grey track and is scaled by scroll position. */
 .timeline__progress {
   position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 7px;
+  top: 36px;
+  bottom: 0;
+  left: 19px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent), var(--accent-hover));
-  box-shadow: 0 0 8px rgba(100, 255, 218, 0.6);
+  background: linear-gradient(to bottom, var(--accent), var(--accent-hover) 85%, transparent);
+  box-shadow: 0 0 8px rgba(100, 255, 218, 0.5);
   transform-origin: top; /* grow downwards, like anchorPoint (0.5, 0) */
   z-index: 1;
 }
@@ -43,55 +45,76 @@
   padding-bottom: 0;
 }
 
+/* The badge: a dark disc with a thin ring and the role's icon. */
 .timeline__dot {
   position: absolute;
-  top: 22px;
-  left: -32px;
-  z-index: 2; /* above the progress line */
-  width: 16px;
-  height: 16px;
+  top: 16px;
+  left: -64px;
+  z-index: 2; /* above the line */
+  display: grid;
+  place-items: center; /* centres the icon, like a ZStack */
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--border);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+  /* A ring in the page colour "cuts" the line around the badge. */
+  box-shadow: 0 0 0 5px var(--bg);
   transition:
-    background-color 0.4s ease,
+    background 0.4s ease,
     border-color 0.4s ease,
+    color 0.4s ease,
     box-shadow 0.4s ease,
     transform var(--transition);
 }
 
-/* Reached by the progress line: filled teal with a glow. */
+.timeline__dot-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Reached by the progress line: teal ring and icon, a soft inner light and a glow. */
 .timeline__dot--reached {
-  background: var(--accent);
+  color: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 14px rgba(100, 255, 218, 0.7);
+  background: radial-gradient(circle at 35% 30%, rgba(100, 255, 218, 0.28), var(--surface) 70%);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 0 20px rgba(100, 255, 218, 0.45);
+}
+
+/* The current job, once reached: solid teal with a dark icon. */
+.timeline__dot--current.timeline__dot--reached {
+  color: var(--bg);
+  background: radial-gradient(circle at 35% 30%, #a8ffec, var(--accent) 60%);
 }
 
 /* The current job: a ring that keeps expanding and fading, like a "live" indicator. */
 .timeline__dot--current::after {
   content: '';
   position: absolute;
-  inset: -6px;
+  inset: -7px;
   border-radius: 50%;
   border: 2px solid var(--accent);
   opacity: 0;
-  animation: timeline-pulse 2s ease-out infinite;
+  animation: timeline-pulse 2.2s ease-out infinite;
 }
 
 @keyframes timeline-pulse {
   0% {
-    transform: scale(0.6);
-    opacity: 0.8;
+    transform: scale(0.85);
+    opacity: 0.7;
   }
   100% {
-    transform: scale(1.6);
+    transform: scale(1.45);
     opacity: 0;
   }
 }
 
-/* Hovering a card enlarges its dot. */
+/* Hovering a card lifts its badge a little. */
 .timeline__item:hover .timeline__dot {
-  transform: scale(1.25);
+  transform: scale(1.12);
 }
 
 .timeline__card {
@@ -149,19 +172,27 @@
 }
 
 @media (max-width: 768px) {
+  /* Smaller badge on phones: 32px wide, so the line sits 16px from the left. */
   .timeline {
-    padding-left: 24px;
+    padding-left: 48px;
   }
 
   .timeline__dot {
-    left: -24px;
-    width: 14px;
-    height: 14px;
+    top: 14px;
+    left: -48px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline__dot-icon {
+    width: 15px;
+    height: 15px;
   }
 
   .timeline::before,
   .timeline__progress {
-    left: 6px;
+    top: 30px;
+    left: 15px;
   }
 
   .timeline__card {
