@@ -4,18 +4,26 @@
 export const name = 'Maria Sultana'
 
 // The typing animation in the Hero cycles through these.
-export const heroTitles = ['Software Engineer', 'iOS Specialist',  'Competitive Programmer', 'Problem Solver', 'Samsung SmartThings Developer', 'Tech Enthusiast']
+export const heroTitles = [
+  'Software Engineer',
+  'Full-Stack App Developer',
+  'iOS · Flutter · Web',
+  'Competitive Programmer',
+  'Problem Solver',
+  'Samsung SmartThings Developer',
+]
 
 export const tagline =
-  'I build polished iOS apps at Samsung and solve algorithmic problems for fun.'
+  'I build polished apps for any platform (iOS, cross-platform and web) and solve algorithmic problems for fun.'
 
 export const location = 'Dhaka, Bangladesh'
 
 // Also the CV page's Professional Summary.
 export const summary =
-  'Software engineer with 1.3+ year of production iOS experience building Samsung SmartThings features. ' +
-  'Delivers maintainable Swift applications using UIKit, SwiftUI, TDD, and modern concurrency, using agentic AI tools ' +
-  'to accelerate delivery; brings strong algorithms foundations from 1,600+ solved problems and ICPC competition.'
+  'Software engineer who builds applications across platforms, with 1.3+ years of production iOS experience on ' +
+  'Samsung SmartThings and hands-on projects in Flutter, React and Node.js. Writes maintainable, well-tested code ' +
+  '(TDD, clean architecture, modern concurrency) and uses agentic AI tools to accelerate delivery; brings strong ' +
+  'algorithms foundations from 1,600+ solved problems and ICPC competition.'
 
 // Files in public/ are served from the site root, so public/images/profile.jpg → /images/profile.jpg
 export const photo = {
