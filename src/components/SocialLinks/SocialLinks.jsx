@@ -1,6 +1,6 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { HiMail } from 'react-icons/hi'
-import { SiCodechef, SiCodeforces, SiLeetcode } from 'react-icons/si'
+import { SiCodechef, SiCodeforces, SiLeetcode, SiX } from 'react-icons/si'
 import { contact, profiles } from '../../data/links'
 import './SocialLinks.css'
 
@@ -8,6 +8,7 @@ import './SocialLinks.css'
 const ALL_LINKS = {
   github: { label: 'GitHub', href: profiles.github, Icon: FaGithub },
   linkedin: { label: 'LinkedIn', href: profiles.linkedin, Icon: FaLinkedin },
+  x: { label: 'X (Twitter)', href: profiles.x, Icon: SiX },
   email: { label: 'Email', href: contact.email, Icon: HiMail },
   codeforces: { label: 'Codeforces', href: profiles.codeforces, Icon: SiCodeforces },
   codechef: { label: 'CodeChef', href: profiles.codechef, Icon: SiCodechef },

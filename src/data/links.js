@@ -24,6 +24,7 @@ export const contact = {
 export const profiles = {
   linkedin: 'https://www.linkedin.com/in/mariasultana20/',
   github: 'https://github.com/MariaSultana20',
+  x: 'https://x.com/MariaSultana38',
   codeforces: 'https://codeforces.com/profile/Maria_Sultana',
   codechef: 'https://www.codechef.com/users/maria_sultana',
   leetcode: 'https://leetcode.com/u/Maria_Sultana/',
