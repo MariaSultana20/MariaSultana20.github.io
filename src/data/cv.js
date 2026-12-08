@@ -14,7 +14,7 @@
 // A plain string works anywhere a parts array does.
 import { contact, profiles, site } from './links'
 import { location, name, summary as profileSummary } from './profile'
-import { experience as jobs } from './experience'
+import { bulletText, experience as jobs } from './experience'
 import { projects } from './projects'
 import { codechef, codeforces, contestResults, problemsSolved } from './contests'
 import { achievements, education as school } from './achievements'
@@ -67,7 +67,7 @@ export const experience = jobs.map((job) => ({
   location: job.location,
   role: job.link ? [`${job.role} `, link(job.link.href, job.link.cvLabel)] : job.role,
   dates: range(job.period),
-  bullets: job.bullets,
+  bullets: job.bullets.map(bulletText),
 }))
 
 // Every project except the featured one (SmartThings is the Samsung job above)
