@@ -38,5 +38,6 @@ export const certifications = [
     title: 'Python Fundamentals',
     provider: 'Dept. of CSE, MIST, with Kiron and ASCEND',
     date: 'July 2021',
+    certificate: certificates.pythonFundamentals,
   },
 ]

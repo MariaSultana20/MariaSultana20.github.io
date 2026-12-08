@@ -58,11 +58,12 @@ export const publications = {
   thyroidNodules: 'https://ieeexplore.ieee.org/document/11024738',
 }
 
-// Course certificates (CV page).
+// Course certificates (CV page and the home page's Achievements section).
 export const certificates = {
   iosBootcamp: 'https://ude.my/UC-bb2b1c90-5907-4c0a-963d-cc8c6c62e8d7',
   swiftConcurrency: 'https://ude.my/UC-53a0891f-fe5e-4e85-bc0a-dc6ff52d8942',
   mvvmCombine: 'https://ude.my/UC-90f2df43-f470-4839-a8ff-ecc3dbb75721',
+  pythonFundamentals: 'https://drive.google.com/file/d/1MGIPtpjr0J19dUwyio8gnFccSPVuuH0U/view?usp=sharing',
 }
 
 export const contests = {
