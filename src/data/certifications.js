@@ -1,6 +1,6 @@
 // Completed courses and certifications, newest first.
 // Shared by the Achievements section (home page) and the CV page.
-// `hours`, `description` and `certificate` are optional.
+// `hours`, `description` and `certificate` are optional. `hideOnCv: true` keeps one off the CV page.
 import { certificates } from './links'
 
 export const certifications = [
@@ -37,5 +37,6 @@ export const certifications = [
     title: 'Python Fundamentals',
     provider: 'Dept. of CSE, MIST, with Kiron and ASCEND',
     date: 'July 2021',
+    hideOnCv: true,
   },
 ]

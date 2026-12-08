@@ -135,17 +135,20 @@ export const cvAchievements = achievements.map((item) => ({
   sub: item.team,
 }))
 
-export const certifications = courses.map((course) => ({
-  content: [
-    { b: course.title },
-    course.hours ? ` (${course.hours})` : '',
-    `, ${course.provider}`,
-    course.certificate ? ' ' : '',
-    course.certificate ? link(course.certificate, '[Certificate]') : '',
-  ],
-  aside: { i: course.date },
-  sub: course.description,
-}))
+// Every course except those marked `hideOnCv` (they still show on the home page).
+export const certifications = courses
+  .filter((course) => !course.hideOnCv)
+  .map((course) => ({
+    content: [
+      { b: course.title },
+      course.hours ? ` (${course.hours})` : '',
+      `, ${course.provider}`,
+      course.certificate ? ' ' : '',
+      course.certificate ? link(course.certificate, '[Certificate]') : '',
+    ],
+    aside: { i: course.date },
+    sub: course.description,
+  }))
 
 // The CV groups skills differently from the home page's sphere, so they're written out here.
 export const cvSkills = [
