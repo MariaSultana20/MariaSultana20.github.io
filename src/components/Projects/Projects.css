@@ -55,6 +55,32 @@
   border-radius: 12px;
   box-shadow: 0 0 40px rgba(100, 255, 218, 0.06);
   margin-bottom: var(--space-5);
+  transition:
+    border-color var(--transition),
+    box-shadow 0.3s ease;
+}
+
+/* Hover: brighter border, stronger teal glow, and the picture zooms inside its frame.
+   No translateY lift here: framer-motion's reveal writes an inline `transform` on this
+   <motion.article>, and inline styles beat stylesheet rules. */
+.featured-project:hover {
+  border-color: rgba(100, 255, 218, 0.7);
+  box-shadow:
+    0 0 60px rgba(100, 255, 218, 0.14),
+    0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.featured-project .project-image img,
+.featured-project .project-image__icon {
+  transition: transform 0.4s ease;
+}
+
+.featured-project:hover .project-image img {
+  transform: scale(1.04); /* .project-image has overflow: hidden, so it zooms in place */
+}
+
+.featured-project:hover .project-image__icon {
+  transform: scale(1.12) rotate(-4deg);
 }
 
 .featured-project .project-image__icon {
