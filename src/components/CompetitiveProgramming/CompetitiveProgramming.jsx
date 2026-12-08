@@ -51,7 +51,8 @@ export default function CompetitiveProgramming() {
               <dt>Stars</dt>
               <dd>
                 <strong className="cp-stars">
-                  <CountUp value={codechef.starCount} suffix="★" duration={1} />
+                  {/* Only 3 steps (0 → 3), so a short count reads as snappy instead of slow. */}
+                  <CountUp value={codechef.starCount} suffix="★" duration={0.4} />
                 </strong>
               </dd>
             </div>
