@@ -69,7 +69,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div variants={item}>
-          <SocialLinks only={['github', 'linkedin', 'email']} />
+          <SocialLinks only={['github', 'linkedin', 'x', 'email']} />
         </motion.div>
       </motion.div>
     </Section>

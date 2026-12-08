@@ -18,7 +18,7 @@ export default function Contact() {
           <a className="contact__email" href={contact.email}>
             <HiMail aria-hidden="true" /> {contact.emailAddress}
           </a>
-          <SocialLinks only={['github', 'linkedin', 'codeforces', 'codechef', 'leetcode']} />
+          <SocialLinks only={['github', 'linkedin', 'x', 'codeforces', 'codechef', 'leetcode']} />
         </motion.div>
 
         <motion.div {...revealWithDelay(0.15)}>
