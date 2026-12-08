@@ -172,7 +172,7 @@ export const cvSkills = [
   {
     label: 'Practices',
     value:
-      'OOP, MVVM, MVVM-C, Redux (Unidirectional Data Flow), REST APIs, JSON, TDD, Unit/UI/Snapshot Testing, UML, Agile',
+      'OOP, MVVM, MVVM-C, Redux (Unidirectional Data Flow), REST APIs, TDD, Unit/UI/Snapshot Testing, UML, Agile',
   },
 ]
 
