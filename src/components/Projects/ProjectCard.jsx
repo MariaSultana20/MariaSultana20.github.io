@@ -28,7 +28,11 @@ export default function ProjectCard({ project }) {
 
         {/* aria-labels name the project, so screen readers don't hear several identical "Details" or "GitHub" links. */}
         <div className="project-card__links">
-          <a className="project-card__link" href={projectPage(project.id)} aria-label={`${project.title} details`}>
+          <a
+            className="project-card__link project-card__link--primary"
+            href={projectPage(project.id)}
+            aria-label={`${project.title} details`}
+          >
             Details <HiArrowRight aria-hidden="true" />
           </a>
           <a

@@ -188,21 +188,48 @@
   font-size: 0.95rem;
 }
 
-/* The row of links at the bottom of a card: "Details" and GitHub / App Store. */
+/* The row of buttons at the bottom of a card: "Details" and GitHub / App Store.
+   Each one is its own bordered pill, so they read as two separate tap targets. */
 .project-card__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: auto; /* pushes the links to the bottom of the card, like a Spacer() above them */
-  padding-top: var(--space-2);
+  gap: var(--space-2);
+  margin-top: auto; /* pushes the buttons to the bottom of the card, like a Spacer() above them */
+  padding-top: var(--space-3);
 }
 
 .project-card__link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  transition:
+    color var(--transition),
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.project-card__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* "Details" is the main action: teal outline and text, filled on hover. */
+.project-card__link--primary {
+  color: var(--accent);
+  border-color: rgba(100, 255, 218, 0.5);
+  background: var(--accent-soft);
+}
+
+.project-card__link--primary:hover {
+  color: var(--bg);
+  background: var(--accent);
 }
 
 .project-grid__empty {
