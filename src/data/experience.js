@@ -1,6 +1,8 @@
 // Experience entries, newest first. Shared by the Experience timeline (home page) and the
 // CV page (src/data/cv.js), so both always say the same thing.
 // `kind` picks the icon in the timeline badge: 'mobile', 'qa', 'leadership' or 'mentoring'.
+// `highlights` (optional) is the short version the home page shows first; its
+// "View details" button reveals the full `bullets`. The CV always prints `bullets`.
 import { work } from './links'
 
 export const experience = [
@@ -12,6 +14,11 @@ export const experience = [
     period: 'Aug 2025 – Present',
     location: 'Dhaka, Bangladesh',
     link: { label: 'SmartThings on the App Store', cvLabel: '[App Store Link]', href: work.smartThingsAppStore },
+    highlights: [
+      'Building iOS features for SmartThings, an IoT app used by millions, in a 50+ member engineering organization.',
+      'Refactored the Camera module, cutting hang time by 30%, and added support for Ring, Arlo, Google Nest, Aqara and Matter cameras.',
+      'Migrated ReactiveSwift code to Combine and Swift Concurrency, and built a WidgetKit and Live Activities proof of concept.',
+    ],
     bullets: [
       'Developed and maintained iOS features for SmartThings, a large-scale IoT application used by millions of users, within a cross-functional engineering organization of 50+ members.',
       'Completed the iOS onboarding training project with excellent results, building a full app from scratch in Swift and UIKit using MVVM-C, ReactiveSwift, and a Redux-style unidirectional data flow architecture (Store, Actions, Reducers, State), and achieved over 97% code coverage through Test-Driven Development (TDD).',
@@ -32,6 +39,7 @@ export const experience = [
     organization: 'Nogor Solutions Limited',
     period: 'Feb 2024 – Mar 2024',
     location: 'Gulshan, Dhaka, Bangladesh',
+    highlights: ['Wrote the SRS and ran end-to-end testing, surfacing critical defects.'],
     bullets: [
       'Authored an SRS, performed end-to-end testing, surfaced critical defects, and recommended user-flow improvements using HCI principles.',
       'Collaborated with system analysts to understand architectural patterns and professional software-delivery practices.',
