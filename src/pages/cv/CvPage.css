@@ -1,5 +1,5 @@
 /*
-  The CV page: a white "sheet of paper" on the dark site background, typeset to look like
+  The CV page: a white "sheet of paper" on a light, warm grey "desk", typeset to look like
   the LaTeX PDF. Sizes are in pt, the unit LaTeX uses (10pt document, \small = 9pt), so the
   sheet matches the PDF at 100% zoom: 8.5in wide (US Letter) with 0.5in side margins.
 */
@@ -8,7 +8,7 @@
   padding: var(--space-5) var(--gutter) var(--space-6);
 }
 
-/* The "desk" behind the paper: a faint dot grid with soft teal and violet glows.
+/* The "desk" behind the paper: an off-white background with a faint dot grid.
    A fixed pseudo-element (an extra layer drawn by CSS, like a background CALayer) stays put
    while the paper scrolls over it. Fixed backgrounds on the body itself stutter on iOS. */
 .cv-page::before {
@@ -17,10 +17,21 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(100, 255, 218, 0.1), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 90% 100%, rgba(167, 139, 250, 0.09), transparent 70%),
-    radial-gradient(rgba(136, 146, 176, 0.16) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--bg);
+    radial-gradient(rgba(60, 64, 80, 0.12) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--cv-desk);
+}
+
+/* Same colour on the body, so pulling past the end of the page (overscroll) stays light. */
+body {
+  --cv-desk: #eceae4;
+  background: var(--cv-desk);
+}
+
+/* The site footer's muted grey is made for the dark theme; darken it to stay readable
+   (about 6:1 contrast) on the light desk. */
+.footer {
+  color: #555b6e;
+  border-top-color: rgba(60, 64, 80, 0.15);
 }
 
 .cv-paper {
@@ -37,11 +48,11 @@
   line-height: 1.22;
   -webkit-font-smoothing: auto;
   border-radius: 3px;
-  /* A thin teal edge glow plus a deep drop shadow, so the sheet looks lifted off the desk. */
+  /* A hairline edge plus a soft drop shadow, so the sheet looks lifted off the desk. */
   box-shadow:
-    0 0 0 1px rgba(100, 255, 218, 0.18),
-    0 0 60px rgba(100, 255, 218, 0.08),
-    0 24px 60px rgba(0, 0, 0, 0.6);
+    0 0 0 1px rgba(60, 64, 80, 0.08),
+    0 2px 6px rgba(30, 32, 40, 0.06),
+    0 16px 40px rgba(30, 32, 40, 0.12);
 }
 
 .cv-paper a {
