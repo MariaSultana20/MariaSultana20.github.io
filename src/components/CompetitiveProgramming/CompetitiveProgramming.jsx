@@ -3,6 +3,7 @@ import { SiCodechef, SiCodeforces } from 'react-icons/si'
 import { HiExternalLink } from 'react-icons/hi'
 import { FaTrophy } from 'react-icons/fa'
 import Section from '../Section/Section'
+import CountUp from '../CountUp/CountUp'
 import { codechef, codeforces, contestResults, problemsSolved } from '../../data/contests'
 import { reveal, revealWithDelay } from '../../lib/motion'
 import './CompetitiveProgramming.css'
@@ -28,7 +29,10 @@ export default function CompetitiveProgramming() {
             <div>
               <dt>Max rating</dt>
               <dd>
-                <strong>{codeforces.maxRating}</strong>
+                {/* The rating counts up from 0 when the card scrolls on screen. */}
+                <strong>
+                  <CountUp value={codeforces.maxRating} />
+                </strong>
               </dd>
             </div>
           </dl>
@@ -46,13 +50,17 @@ export default function CompetitiveProgramming() {
             <div>
               <dt>Stars</dt>
               <dd>
-                <strong className="cp-stars">{codechef.stars}</strong>
+                <strong className="cp-stars">
+                  <CountUp value={codechef.starCount} suffix="★" duration={1} />
+                </strong>
               </dd>
             </div>
             <div>
               <dt>Max rating</dt>
               <dd>
-                <strong>{codechef.maxRating}</strong>
+                <strong>
+                  <CountUp value={codechef.maxRating} />
+                </strong>
               </dd>
             </div>
           </dl>
@@ -62,7 +70,9 @@ export default function CompetitiveProgramming() {
         </article>
 
         <article className="cp-card cp-card--highlight">
-          <p className="cp-card__big">{problemsSolved.count}</p>
+          <p className="cp-card__big">
+            <CountUp value={problemsSolved.value} suffix="+" duration={2} />
+          </p>
           <h3>problems solved</h3>
           <p className="cp-card__note">across {problemsSolved.judges}</p>
         </article>

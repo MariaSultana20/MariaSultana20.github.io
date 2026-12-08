@@ -13,14 +13,17 @@ export const codeforces = {
 
 export const codechef = {
   handle: 'maria_sultana',
-  stars: '3★',
+  starCount: 3, // a number, so the home page can count up to it
   starsLabel: '3-star', // the CV's wording
   maxRating: 1663,
   url: profiles.codechef,
 }
 
+// `value` is the number the home page counts up to; `count` is the text the CV prints.
+const solved = 1600
 export const problemsSolved = {
-  count: '1,600+',
+  value: solved,
+  count: `${solved.toLocaleString('en-US')}+`, // "1,600+"
   judges: 'Codeforces, CodeChef, LeetCode and other judges',
 }
 

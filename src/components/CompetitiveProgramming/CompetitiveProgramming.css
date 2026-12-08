@@ -60,6 +60,12 @@
   color: var(--text);
 }
 
+/* Every digit gets the same width, so the counting numbers don't shift the layout each frame. */
+.cp-card__stats strong,
+.cp-card__big {
+  font-variant-numeric: tabular-nums;
+}
+
 .cp-stars {
   color: #ffb300 !important; /* CodeChef star colour */
 }
