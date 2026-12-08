@@ -148,10 +148,33 @@
 }
 
 .timeline__bullets {
-  margin: var(--space-3) 0;
-  padding-left: 1.1em;
+  list-style: none;
+  margin: calc(var(--space-3) - 6px) 0 var(--space-3); /* minus the first bullet's top padding */
   color: var(--text-muted);
-  overflow: hidden; /* clips the list while its height animates open or closed */
+}
+
+/* Each bullet clips its own content, so its height can animate from 0 when it slides open. */
+.timeline__bullet {
+  overflow: hidden;
+}
+
+/* Spacing lives inside the bullet (padding, not margin), so it opens and closes with it. */
+.timeline__bullet-text {
+  position: relative;
+  display: block;
+  padding: 6px 0 0 1.25em;
+}
+
+/* The teal dot, drawn with ::before because overflow: hidden would clip a normal list marker. */
+.timeline__bullet-text::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(6px + 0.62em);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
 }
 
 /* "View details" / "Hide details": a small text button under the bullets. */
@@ -187,15 +210,6 @@
 /* Flip the chevron when open. The CSS follows aria-expanded, so look and state never disagree. */
 .timeline__toggle[aria-expanded='true'] .timeline__toggle-icon {
   transform: rotate(180deg);
-}
-
-.timeline__bullets li + li {
-  margin-top: var(--space-1);
-}
-
-/* Teal marker for each bullet. ::marker styles the list bullet itself. */
-.timeline__bullets li::marker {
-  color: var(--accent);
 }
 
 .timeline__link {

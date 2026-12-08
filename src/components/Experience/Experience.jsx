@@ -9,7 +9,7 @@ import {
   HiUserGroup,
 } from 'react-icons/hi'
 import Section from '../Section/Section'
-import { experience } from '../../data/experience'
+import { bulletText, experience, isKeyBullet } from '../../data/experience'
 import { revealWithDelay } from '../../lib/motion'
 import './Experience.css'
 
@@ -89,8 +89,9 @@ export default function Experience() {
 }
 
 /**
- * One job's card. Jobs with `highlights` start short and get a "View details" button
- * that swaps the highlights for the full bullet list. Each card keeps its own state,
+ * One job's card. When some bullets are marked key(…) in experience.js, the card starts
+ * with only those; "View details" slides the others open in place, between the key ones,
+ * so nothing already on screen moves away. Each card keeps its own state,
  * like a SwiftUI subview with its own @State.
  */
 function ExperienceCard({ job }) {
@@ -99,9 +100,10 @@ function ExperienceCard({ job }) {
   const listId = useId()
   const reduceMotion = useReducedMotion()
 
-  const canExpand = Boolean(job.highlights)
-  const showFull = !canExpand || expanded
-  const items = showFull ? job.bullets : job.highlights
+  // Only worth a toggle if some bullets are key and some aren't.
+  const hiddenCount = job.bullets.filter((bullet) => !isKeyBullet(bullet)).length
+  const canExpand = hiddenCount > 0 && hiddenCount < job.bullets.length
+  const transition = { duration: reduceMotion ? 0 : 0.3, ease: [0.4, 0, 0.2, 1] }
 
   return (
     <article className="timeline__card">
@@ -115,24 +117,32 @@ function ExperienceCard({ job }) {
         </p>
       </header>
 
-      {/* AnimatePresence lets the old list animate out before it leaves the DOM.
-          The `key` changes between the short and full lists, so React treats them as
-          two different views, and mode="wait" plays one's exit before the other's entry. */}
-      <AnimatePresence initial={false} mode="wait">
-        <motion.ul
-          key={showFull ? 'full' : 'short'}
-          id={listId}
-          className="timeline__bullets"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeInOut' }}
-        >
-          {items.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
-          ))}
-        </motion.ul>
-      </AnimatePresence>
+      <ul id={listId} className="timeline__bullets">
+        {/* AnimatePresence lets a bullet animate out before React removes it.
+            initial={false}: no animation for the bullets shown on first load. */}
+        <AnimatePresence initial={false}>
+          {job.bullets.map((bullet) => {
+            const visible = !canExpand || expanded || isKeyBullet(bullet)
+            const text = bulletText(bullet)
+            return (
+              visible && (
+                // Height 0 → auto opens a gap and the text fades into it, like a
+                // List row inserted with animation. Key bullets are never removed, so they stay put.
+                <motion.li
+                  key={text}
+                  className="timeline__bullet"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={transition}
+                >
+                  <span className="timeline__bullet-text">{text}</span>
+                </motion.li>
+              )
+            )
+          })}
+        </AnimatePresence>
+      </ul>
 
       {canExpand && (
         // aria-expanded tells screen readers whether the extra details are showing.
