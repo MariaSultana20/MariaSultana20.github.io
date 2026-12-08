@@ -160,7 +160,7 @@ export const cvSkills = [
   {
     label: 'Developer Tools',
     value:
-      'Xcode, Instruments, Swift Package Manager, App Store Connect, CI/CD, Git, GitHub, GitHub CLI, Jira, Confluence, Slack',
+      'Xcode, Instruments, Swift Package Manager, App Store Connect, CI/CD, Git, GitHub, GitHub CLI, Jira',
   },
   {
     label: 'AI Tools',
@@ -169,7 +169,7 @@ export const cvSkills = [
   {
     label: 'Practices',
     value:
-      'Object-Oriented Programming, MVVM, MVVM-C, Redux Architecture (Unidirectional Data Flow), REST APIs, JSON, TDD, Unit/UI/Snapshot Testing, UML, Agile Collaboration',
+      'OOP, MVVM, MVVM-C, Redux (Unidirectional Data Flow), REST APIs, JSON, TDD, Unit/UI/Snapshot Testing, UML, Agile',
   },
 ]
 
