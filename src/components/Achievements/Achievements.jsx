@@ -20,60 +20,76 @@ export default function Achievements() {
     <Section id="achievements" title="Achievements & Education">
       <EducationCard />
 
-      <h3 className="achievements__heading">Achievements</h3>
-      <ul className="achievements__grid">
-        {achievements.map((item, index) => {
-          // `??` falls back to the medal if `kind` is missing, like Swift's `??`.
-          const Icon = KIND_ICONS[item.kind] ?? FaMedal
-          return (
-            // Tiles fade up one after another. The <li> carries the reveal and the <article>
-            // the hover lift, because framer-motion's inline transform would override a CSS one.
-            <motion.li key={item.id} {...revealWithDelay(index * 0.06)}>
-              <article className="achievement">
-                <span className="achievement__badge" aria-hidden="true">
-                  <Icon />
-                </span>
-                <p className="achievement__title">{item.title}</p>
-                {/* Date and team on one line, separated by " · " when both exist. */}
-                {(item.date || item.team) && (
-                  <p className="achievement__detail">{[item.date, item.team].filter(Boolean).join(' · ')}</p>
-                )}
-                {item.link && (
-                  <a className="achievement__link" href={item.link.href} target="_blank" rel="noopener noreferrer">
-                    {item.link.label} <HiExternalLink aria-hidden="true" />
-                  </a>
-                )}
-              </article>
-            </motion.li>
-          )
-        })}
-      </ul>
-
-      <h3 className="achievements__heading">Courses &amp; Certifications</h3>
-      <ul className="achievements__grid achievements__grid--wide">
-        {certifications.map((course, index) => (
-          <motion.li key={course.id} {...revealWithDelay(index * 0.06)}>
-            <article className="course">
-              <p className="course__provider">
-                <HiBadgeCheck aria-hidden="true" /> {course.provider}
-              </p>
-              <p className="course__title">{course.title}</p>
-              <p className="achievement__detail">{[course.hours, course.date].filter(Boolean).join(' · ')}</p>
-              {course.certificate && (
-                <a
-                  className="achievement__link"
-                  href={course.certificate}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Certificate for ${course.title}`}
-                >
-                  Certificate <HiExternalLink aria-hidden="true" />
-                </a>
-              )}
-            </article>
-          </motion.li>
-        ))}
-      </ul>
+      {/* Two columns on desktop: certifications on the left, achievements on the right. */}
+      <div className="achievements__columns">
+        <div>
+          <h3 className="achievements__heading">Courses &amp; Certifications</h3>
+          <ul className="achievements__list">
+            {certifications.map((course, index) => (
+              <motion.li key={course.id} {...revealWithDelay(index * 0.06)}>
+                <article className="achievement">
+                  <span className="achievement__badge achievement__badge--course" aria-hidden="true">
+                    <HiBadgeCheck />
+                  </span>
+                  <div className="achievement__body">
+                    <p className="achievement__title">{course.title}</p>
+                    <p className="course__provider">{course.provider}</p>
+                    <p className="achievement__detail">{[course.hours, course.date].filter(Boolean).join(' · ')}</p>
+                    {course.certificate && (
+                      <a
+                        className="achievement__link"
+                        href={course.certificate}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Certificate for ${course.title}`}
+                      >
+                        Certificate <HiExternalLink aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="achievements__heading">Achievements</h3>
+          <ul className="achievements__list">
+            {achievements.map((item, index) => {
+              // `??` falls back to the medal if `kind` is missing, like Swift's `??`.
+              const Icon = KIND_ICONS[item.kind] ?? FaMedal
+              return (
+                // Tiles fade up one after another. The <li> carries the reveal and the <article>
+                // the hover lift, because framer-motion's inline transform would override a CSS one.
+                <motion.li key={item.id} {...revealWithDelay(index * 0.06)}>
+                  <article className="achievement">
+                    <span className="achievement__badge" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <div className="achievement__body">
+                      <p className="achievement__title">{item.title}</p>
+                      {/* Date and team on one line, separated by " · " when both exist. */}
+                      {(item.date || item.team) && (
+                        <p className="achievement__detail">{[item.date, item.team].filter(Boolean).join(' · ')}</p>
+                      )}
+                      {item.link && (
+                        <a
+                          className="achievement__link"
+                          href={item.link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.link.label} <HiExternalLink aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </motion.li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
     </Section>
   )
 }
