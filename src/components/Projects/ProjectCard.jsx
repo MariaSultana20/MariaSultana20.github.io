@@ -1,4 +1,4 @@
-import { HiArrowRight } from 'react-icons/hi'
+import { HiArrowUpRight } from 'react-icons/hi2'
 import ProjectImage from './ProjectImage'
 import { projectLink } from './projectLink'
 import { projectPage } from '../../data/links'
@@ -33,7 +33,7 @@ export default function ProjectCard({ project }) {
             href={projectPage(project.id)}
             aria-label={`${project.title} details`}
           >
-            Details <HiArrowRight aria-hidden="true" />
+            Details <HiArrowUpRight aria-hidden="true" />
           </a>
           <a
             className="project-card__link"
