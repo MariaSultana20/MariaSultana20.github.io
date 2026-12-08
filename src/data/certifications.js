@@ -31,12 +31,12 @@ export const certifications = [
     description:
       'Built an MVVM app with Combine bindings and programmatic SnapKit layouts, covered by unit, UI, and snapshot tests.',
     certificate: certificates.mvvmCombine,
+    hideOnCv: true,
   },
   {
     id: 'python-fundamentals',
     title: 'Python Fundamentals',
     provider: 'Dept. of CSE, MIST, with Kiron and ASCEND',
     date: 'July 2021',
-    hideOnCv: true,
   },
 ]
