@@ -43,7 +43,7 @@ const authorList = (authors) =>
 
 export const header = {
   name,
-  headline: ['Software Engineer', 'iOS (Swift / SwiftUI / UIKit)', 'ICPC Regionalist'],
+  headline: ['Software Engineer', 'iOS · Cross-Platform · Web', 'ICPC Regionalist'],
   // Each row of contact details; `icon` is a key into CvPage's ICONS map.
   // The phone number appears here and nowhere else on the site.
   contactRows: [
@@ -151,7 +151,7 @@ export const certifications = courses.map((course) => ({
 export const cvSkills = [
   { label: 'Languages', value: 'C++, C, Swift, Kotlin, Java, Python, JavaScript, Dart, SQL, Bash' },
   {
-    label: 'iOS',
+    label: 'Mobile (iOS)',
     value:
       'SwiftUI, UIKit, Auto Layout, Combine, ReactiveSwift, Swift Concurrency (async/await, Actors), Core Data, SwiftData, Core Location, WidgetKit, Live Activities, AVFoundation, Core ML, ARKit, StoreKit, CocoaPods',
   },
