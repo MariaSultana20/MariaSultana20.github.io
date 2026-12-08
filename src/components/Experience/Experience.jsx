@@ -1,6 +1,13 @@
-import { useRef, useState } from 'react'
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { HiAcademicCap, HiClipboardCheck, HiDeviceMobile, HiExternalLink, HiUserGroup } from 'react-icons/hi'
+import { useId, useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import {
+  HiAcademicCap,
+  HiChevronDown,
+  HiClipboardCheck,
+  HiDeviceMobile,
+  HiExternalLink,
+  HiUserGroup,
+} from 'react-icons/hi'
 import Section from '../Section/Section'
 import { experience } from '../../data/experience'
 import { revealWithDelay } from '../../lib/motion'
@@ -59,58 +66,105 @@ export default function Experience() {
             <motion.li key={job.id} className="timeline__item" {...revealWithDelay(index * 0.08)}>
               {/* The badge on the line. Decorative, so hidden from screen readers.
                 It lights up once the progress line reaches it; the current job is solid and pulses. */}
-            <span
-              className={[
-                'timeline__dot',
-                index < reachedCount && 'timeline__dot--reached',
-                index === 0 && 'timeline__dot--current',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-hidden="true"
-            >
-              <JobIcon kind={job.kind} />
-            </span>
+              <span
+                className={[
+                  'timeline__dot',
+                  index < reachedCount && 'timeline__dot--reached',
+                  index === 0 && 'timeline__dot--current',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                aria-hidden="true"
+              >
+                <JobIcon kind={job.kind} />
+              </span>
 
-            <article className="timeline__card">
-                <header>
-                  <h3 className="timeline__role">{job.role}</h3>
-                  <p className="timeline__org">{job.organization}</p>
-                  <p className="timeline__meta">
-                    {/* <time> marks the text as a date for browsers and search engines. */}
-                    <time>{job.period}</time>
-                    {job.location && <span> · {job.location}</span>}
-                  </p>
-                </header>
-
-                <ul className="timeline__bullets">
-                  {job.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-
-                {/* `&&` renders the right side only if the left side is truthy, like `if let`. */}
-                {job.tech && (
-                  <ul className="tag-list" aria-label="Technologies">
-                    {job.tech.map((name) => (
-                      <li key={name} className="tag">
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {job.link && (
-                  <a className="timeline__link" href={job.link.href} target="_blank" rel="noopener noreferrer">
-                    {job.link.label} <HiExternalLink aria-hidden="true" />
-                  </a>
-                )}
-              </article>
+              <ExperienceCard job={job} />
             </motion.li>
           ))}
         </ol>
       </div>
     </Section>
+  )
+}
+
+/**
+ * One job's card. Jobs with `highlights` start short and get a "View details" button
+ * that swaps the highlights for the full bullet list. Each card keeps its own state,
+ * like a SwiftUI subview with its own @State.
+ */
+function ExperienceCard({ job }) {
+  const [expanded, setExpanded] = useState(false)
+  // useId makes an id that is unique on the page, so aria-controls can point at this card's list.
+  const listId = useId()
+  const reduceMotion = useReducedMotion()
+
+  const canExpand = Boolean(job.highlights)
+  const showFull = !canExpand || expanded
+  const items = showFull ? job.bullets : job.highlights
+
+  return (
+    <article className="timeline__card">
+      <header>
+        <h3 className="timeline__role">{job.role}</h3>
+        <p className="timeline__org">{job.organization}</p>
+        <p className="timeline__meta">
+          {/* <time> marks the text as a date for browsers and search engines. */}
+          <time>{job.period}</time>
+          {job.location && <span> · {job.location}</span>}
+        </p>
+      </header>
+
+      {/* AnimatePresence lets the old list animate out before it leaves the DOM.
+          The `key` changes between the short and full lists, so React treats them as
+          two different views, and mode="wait" plays one's exit before the other's entry. */}
+      <AnimatePresence initial={false} mode="wait">
+        <motion.ul
+          key={showFull ? 'full' : 'short'}
+          id={listId}
+          className="timeline__bullets"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeInOut' }}
+        >
+          {items.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </motion.ul>
+      </AnimatePresence>
+
+      {canExpand && (
+        // aria-expanded tells screen readers whether the extra details are showing.
+        <button
+          type="button"
+          className="timeline__toggle"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded((open) => !open)}
+        >
+          {expanded ? 'Hide details' : 'View details'}
+          <HiChevronDown className="timeline__toggle-icon" aria-hidden="true" />
+        </button>
+      )}
+
+      {/* `&&` renders the right side only if the left side is truthy, like `if let`. */}
+      {job.tech && (
+        <ul className="tag-list timeline__tags" aria-label="Technologies">
+          {job.tech.map((name) => (
+            <li key={name} className="tag">
+              {name}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {job.link && (
+        <a className="timeline__link" href={job.link.href} target="_blank" rel="noopener noreferrer">
+          {job.link.label} <HiExternalLink aria-hidden="true" />
+        </a>
+      )}
+    </article>
   )
 }
 

@@ -151,6 +151,42 @@
   margin: var(--space-3) 0;
   padding-left: 1.1em;
   color: var(--text-muted);
+  overflow: hidden; /* clips the list while its height animates open or closed */
+}
+
+/* "View details" / "Hide details": a small text button under the bullets. */
+.timeline__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+.timeline__toggle:hover {
+  color: var(--accent-hover);
+}
+
+.timeline__toggle-icon {
+  transition: transform var(--transition);
+}
+
+/* Space between the toggle and the tags below it. */
+.timeline__toggle + .timeline__tags {
+  margin-top: var(--space-3);
+}
+
+/* No extra gap under whatever ends the card (bullets, toggle, tags or link). */
+.timeline__card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Flip the chevron when open. The CSS follows aria-expanded, so look and state never disagree. */
+.timeline__toggle[aria-expanded='true'] .timeline__toggle-icon {
+  transform: rotate(180deg);
 }
 
 .timeline__bullets li + li {
