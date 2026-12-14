@@ -23,7 +23,7 @@ export const projectDetails = {
       {
         title: 'What I worked on',
         items: [
-          'Proposed new features and delivered a proof-of-concept iOS Widget with WidgetKit and Live Activities for a core SmartThings module.',
+          'Proposed new features and delivered a proof-of-concept iOS Widget built with SwiftUI and WidgetKit, plus Live Activities, for a core SmartThings module.',
           'Implemented Camera Service features supporting Ring, Arlo, Google Nest, Aqara, Aeotec and Matter-based cameras.',
           'Refactored the Camera module, reducing module hang time by 30%, and resolved critical production issues, including crashes, using TDD.',
           'Migrated reactive code from ReactiveSwift to Combine on a tight timeline, alongside Swift Concurrency.',

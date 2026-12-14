@@ -27,7 +27,7 @@ export const projects = [
       "Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh (SRBD).",
     // Featured card only: 3–4 highlight bullets.
     highlights: [
-      'Proposed and delivered a proof-of-concept Widget (WidgetKit) and Live Activities for a core module',
+      'Proposed and delivered a proof-of-concept SwiftUI Widget (WidgetKit) and Live Activities for a core module',
       'Camera Service features for Ring, Arlo, Google Nest, Aqara, Aeotec and Matter cameras',
       'Refactored the Camera module, cutting module hang time by 30%, and fixed critical crashes with TDD',
       'Migrated reactive code from ReactiveSwift to Combine alongside Swift Concurrency',

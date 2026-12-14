@@ -26,7 +26,7 @@ export const experience = [
     bullets: [
       key('Developed and maintained iOS features for SmartThings, a large-scale IoT application used by millions of users, within a cross-functional engineering organization of 50+ members.'),
       'Completed the iOS onboarding training project with excellent results, building a full app from scratch in Swift and UIKit using MVVM-C, ReactiveSwift, and a Redux-style unidirectional data flow architecture (Store, Actions, Reducers, State), and achieved over 97% code coverage through Test-Driven Development (TDD).',
-      key('Proposed new features for the SmartThings app and delivered a proof of concept (POC) iOS Widget using WidgetKit and Live Activities for a core SmartThings module.'),
+      key('Proposed new features for the SmartThings app and delivered a proof of concept (POC) iOS Widget built with SwiftUI and WidgetKit, plus Live Activities, for a core SmartThings module.'),
       'Implemented Camera Service features supporting Ring, Arlo, Google Nest, Aqara, Aeotec, and Matter-based cameras.',
       key('Refactored the Camera module, reducing module hang time by 30%; resolved critical production issues, including application crashes, and improved code maintainability through TDD.'),
       key('Migrated reactive code from ReactiveSwift to Combine on a tight timeline, modernizing the codebase with current Apple frameworks alongside Swift Concurrency.'),
