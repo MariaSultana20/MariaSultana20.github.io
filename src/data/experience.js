@@ -20,7 +20,7 @@ export const experience = [
     kind: 'mobile',
     role: 'iOS Software Engineer, SmartThings iOS',
     organization: 'Samsung R&D Institute Bangladesh (SRBD)',
-    period: 'Aug 2025 – Present',
+    period: 'Aug 2025 – Dec 2026',
     location: 'Dhaka, Bangladesh',
     link: { label: 'SmartThings on the App Store', cvLabel: '[App Store Link]', href: work.smartThingsAppStore },
     bullets: [

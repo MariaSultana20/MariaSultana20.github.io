@@ -118,7 +118,7 @@ npm install three @react-three/fiber @react-three/drei framer-motion react-icons
 ### 3.4 Experience (vertical timeline)
 
 **Samsung R&D Institute Bangladesh (SRBD) — iOS Software Engineer, SmartThings iOS**
-*Aug 2025 – Present · Dhaka* · [App Store link]
+*Aug 2025 – Dec 2026 · Dhaka* · [App Store link]
 - Develop and maintain iOS features for SmartThings, a large-scale IoT app used by millions, in a 50+ member engineering organization.
 - Built a Widget with SwiftUI and WidgetKit, plus Live Activities, for a core SmartThings module.
 - Implemented Camera Service features for Ring, Arlo, Google Nest, Aqara, Aeotec and Matter-based cameras.
@@ -193,7 +193,7 @@ npm install three @react-three/fiber @react-three/drei framer-motion react-icons
 
 | Project | Category | Date | Tech | Description |
 |---|---|---|---|---|
-| **SmartThings — Samsung IoT App** | iOS | Aug 2025 – Present | Swift, UIKit, SwiftUI, WidgetKit, ActivityKit, Combine, Swift Concurrency | Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh. |
+| **SmartThings — Samsung IoT App** | iOS | Aug 2025 – Dec 2026 | Swift, UIKit, SwiftUI, WidgetKit, ActivityKit, Combine, Swift Concurrency | Samsung's smart-home app, used by millions to control IoT devices. I built and maintained iOS features at Samsung R&D Institute Bangladesh. |
 | **KeepFresh — iOS Expiry Tracker** | iOS | Jul 2026 – Present | Swift, UIKit, SwiftData, Firebase Auth | Tracks product expiry dates with a colour-coded inventory (expired / expiring soon / good), category search and filters, and local push reminders. Programmatic UIKit, MVVM-C, protocol-based services. |
 | **Clima — iOS Weather App** | iOS | Jul 2026 | Swift, UIKit, Core Location, URLSession, Codable | Live weather for your current location or any searched city, from the OpenWeatherMap API. Delegate-based networking and JSON decoding, SF Symbols icons, light and dark mode. |
 | **QuickDeal — Marketplace Platform** | Flutter | Jan 2025 – Jul 2025 | Flutter, Dart, Firebase, Supabase, Riverpod | Clients request quotes and vendors bid. Role-based access, real-time updates, digital agreements and payment workflows. |

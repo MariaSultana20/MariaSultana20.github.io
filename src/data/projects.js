@@ -21,10 +21,10 @@ export const projects = [
     featured: true,
     title: 'SmartThings — Samsung IoT App',
     category: 'iOS',
-    date: 'Aug 2025 – Present',
+    date: 'Aug 2025 – Dec 2026',
     tech: ['Swift', 'UIKit', 'SwiftUI', 'WidgetKit', 'ActivityKit', 'Combine', 'Swift Concurrency'],
     description:
-      "Samsung's smart-home app, used by millions to control IoT devices. I build and maintain iOS features at Samsung R&D Institute Bangladesh (SRBD).",
+      "Samsung's smart-home app, used by millions to control IoT devices. I built and maintained iOS features at Samsung R&D Institute Bangladesh (SRBD).",
     // Featured card only: 3–4 highlight bullets.
     highlights: [
       'Proposed and delivered a proof-of-concept SwiftUI Widget (WidgetKit) and Live Activities for a core module',
