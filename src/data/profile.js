@@ -10,7 +10,7 @@ export const heroTitles = [
   'iOS · Flutter · Web',
   'Competitive Programmer',
   'Problem Solver',
-  'Samsung SmartThings Developer',
+  'Ex-Samsung SmartThings Developer',
 ]
 
 export const tagline =
