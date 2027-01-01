@@ -20,7 +20,7 @@ export const location = 'Dhaka, Bangladesh'
 
 // Also the CV page's Professional Summary.
 export const summary =
-  'Software engineer who builds applications across platforms, with 1.4+ years of production iOS experience on ' +
+  'Software engineer who builds applications across platforms, with almost 1.5 years of production iOS experience on ' +
   'Samsung SmartThings and hands-on projects in Flutter, React and Node.js. Writes maintainable code (TDD, clean ' +
   'architecture, modern concurrency) and uses agentic AI tools to ship faster; brings strong algorithms foundations ' +
   'from 1,600+ solved problems and ICPC competition.'
